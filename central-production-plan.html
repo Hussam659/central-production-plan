@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central production plan</title>
+<meta name="claude:search" content="Diversification plan for a restaurant group with declining sales: a central food production plant that supplies its own outlets first and then sells to other foodservice buyers. Interactive planning board for a five-line food manufacturing plant: sauces, bakery and dough, desserts, marinated proteins and frozen vegetables. Views include a value chain map per line with food-safety control points, a zoned floor plan, a production line planner with output and margin, a product catalogue, a business model canvas with customer tiers, an editable outreach funnel and a pricing calculator, market size ranges by segment with sources, listed Saudi food peers with their results, buyer segments, phased investment and a licensing checklist. Similar to a factory planning dashboard or plant master plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE work: a plant master plan shown to partners and lenders
+   IDEA the production board on a factory wall: lines colour-coded, stations left to right, red zones marked
+   PICTURE the station-by-station route of each line; the zoned floor plan; the live planner result
+   COLOUR white ground, ink, five line colours from the food itself (tomato, wheat, cocoa, meat, leaf); red for control points
+   TYPE Schibsted Grotesk + IBM Plex Sans
+   LAYOUT top bar with views; line rail left, route full width; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141412);--soft:light-dark(#f4f2ee,#1e1d1a);--card:light-dark(#ffffff,#1a1917);--ink:light-dark(#1b1a17,#efece6);--mut:light-dark(#5f5b54,#a9a49b);--line:light-dark(#e3dfd8,#34322d);--acc:light-dark(#c8371e,#ff6a4d);--ok:light-dark(#2f7d4f,#6cc792);
+--sau:#c8371e;--bak:#b7832f;--swe:#6b3e2e;--pro:#8e2c48;--veg:#3f7f3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,b.d{font-family:"Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.015em}
+button,select,input{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(16px,3vw);border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20}
+.top h1{font-size:1.25rem;margin:0;line-height:1.1}
+.top p{margin:0;font-size:.8rem;color:var(--mut)}
+.nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
+.nav a{flex:none;text-decoration:none;color:var(--mut);font-weight:600;font-size:.86rem;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.view{padding:20px max(16px,3vw) 48px;max-width:1400px;margin:0 auto}
+.view[hidden]{display:none}
+.vh{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.vh h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.08;margin:0;text-wrap:balance;max-width:24ch}
+.vh p{margin:4px 0 0;color:var(--mut);max-width:70ch}
+.note{font-size:.8rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.pill{display:inline-block;font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.ccp{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th{text-align:left;font-size:.76rem;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1.5px solid var(--ink)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:baseline}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}}
+</style>
+<header class="top">
+ <div><h1>Central production plan</h1><p>Diversification option for the restaurant group. Working draft, December 2026, pending business case</p></div>
+ <nav class="nav" aria-label="Views">
+  <a href="#overview">Overview</a><a href="#model">Business model</a><a href="#map">Value chain</a><a href="#layout">Floor plan</a><a href="#planner">Line planner</a><a href="#catalogue">Products</a><a href="#size">Market size</a><a href="#comps">Listed peers</a><a href="#markets">Buyers</a><a href="#phasing">Phasing &amp; capex</a><a href="#compliance">Licences</a>
+ </nav>
+</header>
+<p class="disc">All figures on this board (market sizes, prices, costs, capacities, capex, margins and targets) are rough estimates for discussion only. They are pending development of a full business case and should not be used for decisions or funding requests until validated.</p>
+
+<style>
+.ov{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:start}
+.ov h3{font-size:1rem;margin:26px 0 8px;padding-top:8px;border-top:1px solid var(--ink)}
+.ov h3:first-child{margin-top:0}
+.ov ul,.ov ol{margin:0;padding-left:18px}.ov li{margin-bottom:5px}
+.ovc label{display:block;font-size:.82rem;margin-top:10px}
+.ovc input{width:100%;font-size:16px;padding:7px 8px;border:1px solid var(--line);background:var(--card)}
+.ovr td.n{font-weight:600}
+@media(max-width:860px){.ov{grid-template-columns:1fr}}
+</style>
+<main class="view" id="v-overview">
+ <div class="vh"><div><h2>Central production plan</h2><p>Dine-in sales at the group are declining. This plan uses what the group already has (recipes, chefs, brand standards and supplier contracts) to set up a food production unit. It supplies the group's own outlets first, then sells the same products to other restaurants, cafés and caterers.</p></div></div>
+ <div class="ov">
+  <div>
+   <h3>Why diversify into production</h3>
+   <ul>
+    <li>Restaurant revenue depends on footfall in our own outlets. Selling to other operators does not.</li>
+    <li>Each branch prepares sauces, desserts and dough separately today. Doing it once, centrally, cuts prep labour and waste.</li>
+    <li>Buying for a plant rather than for branches lowers ingredient cost for the group's own menus.</li>
+    <li>The group already has the core skills: recipe development, food safety, purchasing and brand standards.</li>
+    <li>Foodservice demand in Saudi Arabia is still growing (about USD 30bn in 2025, see Market size), even while our own sales fall.</li>
+   </ul>
+   <h3>What changes for the existing restaurants</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Area</th><th>Today</th><th>With central production</th></tr></thead><tbody>
+    <tr><td data-l="Area"><b>Prep</b></td><td data-l="Today">Done in every branch</td><td data-l="With plant">Done once; branches finish and plate</td></tr>
+    <tr><td data-l="Area"><b>Food cost</b></td><td data-l="Today">Branch-level purchasing</td><td data-l="With plant">Bulk purchasing at plant scale</td></tr>
+    <tr><td data-l="Area"><b>Consistency</b></td><td data-l="Today">Varies by chef and shift</td><td data-l="With plant">One batch, one specification</td></tr>
+    <tr><td data-l="Area"><b>Kitchen space and staff</b></td><td data-l="Today">Sized for full prep</td><td data-l="With plant">Smaller kitchens in new or resized branches</td></tr>
+    <tr><td data-l="Area"><b>New menu items</b></td><td data-l="Today">Developed per brand</td><td data-l="With plant">Developed centrally, rolled out to all brands</td></tr>
+   </tbody></table></div>
+   <h3>How it is phased</h3>
+   <ol>
+    <li><b>Phase 1:</b> sauces and desserts. Low equipment cost; the group's outlets are the first customer.</li>
+    <li><b>Phase 2:</b> bakery and dough, marinated proteins. Funded partly by SIDF and phase 1 cash flow.</li>
+    <li><b>Phase 3:</b> frozen vegetables, starting with repacking and blending.</li>
+   </ol>
+   <h3>Risks specific to a group with falling sales</h3>
+   <ul>
+    <li><b>Cash:</b> capital spent on the plant is not available to fix the restaurants. Keep phase 1 small and finance equipment rather than buy it outright.</li>
+    <li><b>Internal volume can shrink:</b> if outlet sales keep falling, so do internal orders. External customers should carry at least half of plant volume within 18 months.</li>
+    <li><b>Management focus:</b> the plant needs its own manager and sales lead, not time borrowed from restaurant operations.</li>
+    <li><b>Transfer pricing:</b> set internal prices at market rates so both the restaurants and the plant report true margins.</li>
+    <li><b>Recipe confidentiality:</b> keep the group's signature recipes separate from products made for other operators.</li>
+   </ul>
+   <h3>Decision requested</h3>
+   <p style="margin:0">Approve a 60-day feasibility step: actual branch prep volumes and costs, 10–15 interviews with outside buyers, three equipment and site quotes, and a go/no-go for phase 1.</p>
+  </div>
+  <div class="ovc">
+   <h3 style="margin-top:0">Internal demand check</h3>
+   <p class="note" style="margin:0">Replace the sample values with the group's actual figures.</p>
+   <label for="oN">Number of outlets</label><input type="number" id="oN" min="0" value="8">
+   <label for="oS">Monthly spend per outlet on items the plant could make (SAR)</label><input type="number" id="oS" min="0" step="1000" value="25000">
+   <label for="oM">Share moved to the plant (%)</label><input type="number" id="oM" min="0" max="100" value="60">
+   <label for="oC">Saving on those items from central production (%)</label><input type="number" id="oC" min="0" max="50" value="10">
+   <table class="ovr" style="margin-top:14px"><tbody id="oOut"></tbody></table>
+   <p class="note">Phase 1 capacity uses the line planner defaults for sauces and sweets (2 shifts, 65% utilisation).</p>
+  </div>
+ </div>
+</main>
+
+<style>
+.mapw{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px}
+.rail{display:flex;flex-direction:column;gap:6px}
+.rail button{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.rail button i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.rail button small{display:block;color:var(--mut);font-size:.74rem}
+.rail button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card));box-shadow:inset 4px 0 0 var(--c)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-bottom:14px}
+.kpi{border-top:3px solid var(--c,var(--ink));padding:8px 2px 0}
+.kpi .l{font-size:.76rem;color:var(--mut)}
+.kpi .v{font-family:"Schibsted Grotesk",sans-serif;font-weight:700;font-size:1.25rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.route{display:flex;gap:0;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.st{flex:0 0 210px;scroll-snap-align:start;position:relative;padding:0 10px}
+.st::before{content:"";position:absolute;top:19px;left:0;right:0;height:4px;background:var(--c)}
+.st:first-child::before{left:50%}.st:last-child::before{right:50%}
+.st .dot{position:relative;width:42px;height:42px;margin:0 auto 10px;border-radius:50%;background:var(--card);border:4px solid var(--c);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.st h3{font-size:.95rem;text-align:center;margin:0 0 8px}
+.it{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin-bottom:6px;font-size:.82rem;cursor:pointer}
+.it:hover{border-color:var(--c)}
+.it .pill{margin-top:4px;font-size:.68rem}
+.drawer{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.drawer h3{margin:0 0 6px;font-size:1.05rem}
+.drawer ul{margin:6px 0 0;padding-left:18px}
+@media(max-width:820px){.mapw{grid-template-columns:1fr}.rail{flex-direction:row;overflow-x:auto}.rail button{flex:none}.drawer{grid-template-columns:1fr}}
+</style>
+<main class="view" id="v-map" hidden>
+ <div class="vh"><div><h2 id="mTitle">Value chain by line</h2><p id="mLead"></p></div><span class="note">Estimates for early planning; confirm with suppliers.</span></div>
+ <div class="mapw">
+  <div class="rail" id="rail" aria-label="Choose a production line"></div>
+  <div>
+   <div class="kpis" id="mKpi"></div>
+   <div class="route" id="route" aria-label="Stations in order"></div>
+   <div class="drawer">
+    <div class="card" id="mDetail"><h3>Pick any station item</h3><p class="note">Each card opens what happens there, the equipment and the food-safety checks. Red tags mark critical control points (CCPs) in the HACCP plan.</p></div>
+    <div class="card"><h3>HACCP critical control points</h3><table class="stack"><thead><tr><th>Step</th><th>Hazard</th><th>Critical limit</th></tr></thead><tbody id="mCcp"></tbody></table></div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<style>
+.fpw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.fig{position:relative;width:100%;aspect-ratio:64/38}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
+.fig .z{cursor:pointer}
+.fig .z:hover rect{stroke:var(--ink);stroke-width:2}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--mut);margin:10px 0}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.ctl button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;font-size:.84rem;font-weight:600}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:900px){.fpw{grid-template-columns:1fr}.fig{min-width:640px}}
+</style>
+<main class="view" id="v-layout" hidden>
+ <div class="vh"><div><h2>Floor plan</h2><p>About 2,300 m² in a MODON industrial unit. Raw material enters bottom-left, finished goods leave bottom-right; raw meat and vegetables never cross the high-care rooms.</p></div></div>
+ <div class="fpw">
+  <div>
+   <div class="ctl" id="fpCtl"><button data-m="hyg" aria-pressed="true">Hygiene class</button><button data-m="phase" aria-pressed="false">Build phase</button><button data-m="line" aria-pressed="false">Product line</button><button data-f="1" aria-pressed="true">Show flows</button></div>
+   <div class="scroll"><div class="fig"><svg id="fp" role="img" aria-label="Floor plan of the plant"></svg></div></div>
+   <div class="leg" id="fpLeg"></div>
+   <p class="note">Plan is indicative, 64 × 36 m grid, not to engineering scale.</p>
+  </div>
+  <div class="card" id="fpDet"><h3>Click a room</h3><p class="note">See its size, hygiene class, phase, temperature and what it holds.</p><div id="fpTot"></div></div>
+ </div>
+</main>
+
+<style>
+.plw{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.plf{display:flex;flex-direction:column;gap:4px;position:sticky;top:72px}
+.plf label{font-size:.8rem;font-weight:600;margin-top:10px}
+.plf select,.plf input[type=number]{font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);width:100%}
+.plf input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:16px}
+.res .kpi .v{font-size:clamp(1.2rem,2.4vw,1.6rem)}
+.big{background:var(--c);color:#fff;border-radius:12px;padding:16px 18px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline}
+.big b{font-family:"Schibsted Grotesk",sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1}
+.big span{opacity:.9}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c)}
+@media(max-width:820px){.plw{grid-template-columns:1fr}.plf{position:static}}
+</style>
+<main class="view" id="v-planner" hidden>
+ <div class="vh"><div><h2>Line planner</h2><p>Change shifts, utilisation and price; output, staff, power, capex and gross margin update together.</p></div><span class="note">All prices, costs and capex are rough estimates.</span></div>
+ <div class="plw">
+  <form class="plf card" id="plf" onsubmit="return false">
+   <label for="pLine">Production line</label><select id="pLine"></select>
+   <label for="pMode" id="pModeL">Configuration</label><select id="pMode"></select>
+   <label for="pSh">Shifts per day</label><select id="pSh"><option value="1">1 × 8 h</option><option value="2" selected>2 × 8 h</option><option value="3">3 × 8 h</option></select>
+   <label for="pU">Utilisation: <span id="pUv"></span></label><input type="range" id="pU" min="40" max="90" step="5" value="65">
+   <label for="pDays">Working days a year</label><input type="number" id="pDays" min="200" max="330" value="290">
+   <label for="pPr">Average selling price, SAR/kg</label><input type="number" id="pPr" step="0.5" min="1">
+   <label for="pVc">Ingredients + packaging, SAR/kg</label><input type="number" id="pVc" step="0.5" min="0">
+   <label for="pSal">Loaded cost per worker, SAR/month</label><input type="number" id="pSal" step="500" min="3000" value="6500">
+   <button type="button" id="pReset" class="pill" style="margin-top:12px;padding:10px;cursor:pointer;border:1px solid var(--line)">Reset to line defaults</button>
+  </form>
+  <section id="pOut"></section>
+ </div>
+</main>
+
+<style>
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.fil button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-size:.84rem;font-weight:600}
+.fil button[aria-pressed=true]{background:var(--c,var(--ink));color:#fff;border-color:var(--c,var(--ink))}
+.fil input{font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);min-width:12em}
+</style>
+<main class="view" id="v-catalogue" hidden>
+ <div class="vh"><div><h2>Product range (34 items)</h2><p>Launch with 8 to 10 products per phase; the rest are the pipeline. Custom recipes for restaurant groups sit on top of this range.</p></div><span class="note">Sample range; prices are indicative B2B ex-works estimates.</span></div>
+ <div class="fil" id="cFil"></div>
+ <div class="scroll card" style="padding:4px 8px"><table class="stack"><thead><tr><th>Product</th><th>Line</th><th>Pack</th><th>Storage</th><th>Shelf life</th><th>Allergens</th><th>Main buyers</th><th class="n">SAR/kg</th><th>Phase</th></tr></thead><tbody id="cBody"></tbody></table></div>
+</main>
+
+<style>
+.sub{font-size:1.25rem;margin:28px 0 4px}
+.subp{margin:0 0 12px;color:var(--mut);max-width:75ch}
+.cv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto;gap:8px}
+.cv>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.84rem}
+.cv h4{margin:0 0 6px;font-family:"Schibsted Grotesk",sans-serif;font-size:.95rem}
+.cv ul{margin:0;padding-left:16px}
+.cv .vp{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cv .vp h4{font-size:1.1rem}
+.cv .wide2{grid-column:span 2}.cv .wide3{grid-column:span 3}.cv .tall{grid-row:span 2}
+@media(max-width:820px){.cv{grid-template-columns:1fr 1fr}.cv .wide2,.cv .wide3{grid-column:span 2}.cv .tall{grid-row:auto}}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.tier{border-left:5px solid var(--c)}
+.tier h4{margin:0;font-family:"Schibsted Grotesk",sans-serif;font-size:1.02rem}
+.tier .big2{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;font-size:1.4rem;margin:6px 0 2px}
+.tier dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:3px 8px;margin:8px 0 0;font-size:.82rem}
+.tier dt{color:var(--mut)}.tier dd{margin:0}
+.fn{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.fs{display:grid;grid-template-columns:2.2em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin-bottom:6px}
+.fs .no{width:2.2em;height:2.2em;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.fs .fb{background:var(--soft);border-radius:8px;overflow:hidden;position:relative;min-height:54px;cursor:pointer;text-align:left;border:1px solid var(--line);padding:0;width:100%}
+.fs .fb i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.fs .fb span{position:relative;display:block;padding:7px 10px;font-size:.84rem}
+.fs .fb small{color:var(--mut)}
+.fs .fb[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.fs input{width:100%;font-size:16px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--card);text-align:right}
+.fs .cnt{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.pc{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+.pc label{font-size:.8rem;font-weight:600;display:block;margin-top:8px}
+.pc input,.pc select{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);width:100%}
+.wf{display:flex;flex-direction:column;gap:6px}
+.wf .row{grid-template-columns:12em minmax(0,1fr) 6em}
+.wf .bar{position:relative;height:22px;background:transparent}
+.wf .bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+@media(max-width:820px){.fn,.pc{grid-template-columns:1fr}.wf .row{grid-template-columns:8em minmax(0,1fr) 5em}}
+</style>
+<main class="view" id="v-model" hidden>
+ <div class="vh"><div><h2>Business model, customers, outreach and pricing</h2><p>A B2B manufacturing model: recurring orders from restaurant groups, cafés, cloud kitchens and caterers, won through tastings and kitchen trials, priced per kg with volume tiers.</p></div><span class="note">Targets, conversion rates and prices are planning estimates to test with buyers.</span></div>
+
+ <h3 class="sub">Business model on one page</h3>
+ <div class="cv">
+  <div><h4>Key partners</h4><ul><li>Ingredient importers and local farms</li><li>Packaging suppliers</li><li>Refrigerated logistics (own van + 3PL overflow)</li><li>Equipment lessors, SIDF, Kafalah banks</li><li>Food-safety auditors and halal body</li></ul></div>
+  <div><h4>Key activities</h4><ul><li>Recipe matching and new product development</li><li>Batch production under HACCP</li><li>Chilled and frozen delivery</li><li>Account management and forecasting</li></ul></div>
+  <div class="vp tall"><h4>Value proposition</h4><p style="margin:0 0 6px">Restaurants outsource prep they do in every branch today.</p><ul><li>Your recipe, made the same in every branch, under NDA</li><li>Lower cost per portion than prepping in-house</li><li>Small minimum orders that fit 3–30 outlets</li><li>Five categories, one supplier, one food-safety file</li><li>Saudi-made, halal, SFDA-labelled</li></ul></div>
+  <div><h4>Customer relationships</h4><ul><li>Named account manager per group</li><li>Quarterly menu and cost reviews</li><li>Joint new-dish development</li><li>Online ordering with standing orders</li></ul></div>
+  <div class="tall"><h4>Customer segments</h4><ul><li>Mid-size restaurant groups (3–30 outlets)</li><li>Cafés and coffee chains</li><li>Cloud kitchens and virtual brands</li><li>Hotels and caterers</li><li>QSR chains (after audits)</li><li>Retail private label (phase 3)</li></ul></div>
+  <div><h4>Key resources</h4><ul><li>Licensed multi-zone plant</li><li>Recipe library and development chef</li><li>Cold chain and ERP traceability</li><li>HACCP / FSSC 22000 certification</li></ul></div>
+  <div><h4>Channels</h4><ul><li>Direct sales led by the plant manager</li><li>Chef demos and tasting kits</li><li>Trade shows and HORECA events</li><li>Foodservice distributors for outer regions</li></ul></div>
+  <div class="wide2"><h4>Cost structure</h4><ul><li>Ingredients and packaging: about 45–70% of sales by line</li><li>Line labour, energy, refrigeration</li><li>Rent, QA, licences, insurance</li><li>Delivery and sales team</li><li>Debt service on equipment</li></ul></div>
+  <div class="wide3"><h4>Revenue streams</h4><ul><li><b>Product sales per kg</b> (core): standard range and custom recipes, monthly invoicing</li><li><b>Recipe development fee</b>: SAR 3–5k per custom product, credited against the first orders</li><li><b>Private label</b> for retailers and chains (phase 3)</li><li><b>Contract packing</b> using spare capacity in off-peak months</li></ul></div>
+ </div>
+
+ <h3 class="sub">Who the customers are</h3>
+ <p class="subp">Four tiers, sized by what they spend each month. Year-1 targets assume phase 1 lines only (sauces and sweets).</p>
+ <div class="tiers" id="tiers"></div>
+
+ <h3 class="sub">Outreach flow: from target list to signed account</h3>
+ <p class="subp">Edit the counts to test your pipeline. Click a stage to see what happens, who owns it and how long it takes.</p>
+ <div class="fn">
+  <div class="card"><div id="fnl"></div></div>
+  <div class="card" id="fnd"></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">Weekly outreach rhythm</h3><div class="scroll"><table class="stack"><thead><tr><th>Day</th><th>Activity</th><th>Target</th></tr></thead><tbody id="wk"></tbody></table></div></div>
+
+ <h3 class="sub">Pricing</h3>
+ <p class="subp">Price is built from cost, then checked against what the same portion costs the customer to make in-house. If the customer does not save money per portion, the sale depends on consistency alone.</p>
+ <div class="pc">
+  <form class="card" id="pcf" onsubmit="return false">
+   <label for="qL">Product line</label><select id="qL"></select>
+   <label for="qI">Ingredients, SAR/kg</label><input type="number" id="qI" step="0.5" min="0">
+   <label for="qP">Packaging, SAR/kg</label><input type="number" id="qP" step="0.1" min="0">
+   <label for="qLb">Plant labour, SAR/kg</label><input type="number" id="qLb" step="0.1" min="0">
+   <label for="qO">Energy & overhead, % of cost</label><input type="number" id="qO" step="1" min="0" value="12">
+   <label for="qD">Delivery, SAR/kg</label><input type="number" id="qD" step="0.1" min="0" value="0.8">
+   <label for="qM">Target gross margin, %</label><input type="number" id="qM" step="1" min="0" max="80">
+   <label for="qK">Customer kitchen time, minutes/kg</label><input type="number" id="qK" step="1" min="0">
+   <label for="qW">Cook cost, SAR/hour</label><input type="number" id="qW" step="1" min="0" value="35">
+  </form>
+  <div id="pcOut"></div>
+ </div>
+ <div class="card scroll" style="margin-top:12px"><h3 style="margin:0 0 6px">Price list rules</h3><table class="stack"><thead><tr><th>Rule</th><th>Terms</th><th>Why</th></tr></thead><tbody id="pr"></tbody></table></div>
+</main>
+
+<style>
+.rg{display:grid;grid-template-columns:13em minmax(0,1fr) 9em;gap:6px 14px;align-items:center}
+.rg .tr{position:relative;height:30px;background:var(--soft);border-radius:6px}
+.rg .band{position:absolute;top:9px;height:12px;border-radius:6px;opacity:.35;background:var(--c)}
+.rg .pt{position:absolute;top:7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--c);border:2px solid var(--card);cursor:help}
+.rg .nm{font-weight:600;font-size:.9rem}
+.rg .nm small{display:block;font-weight:400;color:var(--mut);font-size:.76rem}
+.rg .vv{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-weight:600}
+.axis{display:grid;grid-template-columns:13em minmax(0,1fr) 9em;gap:14px;font-size:.74rem;color:var(--mut)}
+.axis div{display:flex;justify-content:space-between}
+.src td a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+.src td{font-size:.82rem}
+@media(max-width:640px){.rg,.axis{grid-template-columns:8em minmax(0,1fr) 6em}}
+</style>
+<main class="view" id="v-size" hidden>
+ <div class="vh"><div><h2>Market size: about SAR 18–40bn across the five lines</h2><p>Each dot is one published estimate for 2024–2025, converted at 3.75 SAR per USD; the shaded band is the spread between them. Estimates differ mainly because publishers define each segment differently.</p></div><span class="note">Figures are from the public summaries of paid market reports; treat them as ranges, not facts.</span></div>
+ <div class="card" style="margin-bottom:16px">
+  <h3 style="margin:0 0 10px">Product segments: the market each line competes in</h3>
+  <div class="axis" id="szAx1"></div>
+  <div class="rg" id="sz1"></div>
+ </div>
+ <div class="card" style="margin-bottom:16px">
+  <h3 style="margin:0 0 10px">Channels: who spends on food you would supply</h3>
+  <div class="axis" id="szAx2"></div>
+  <div class="rg" id="sz2"></div>
+ </div>
+ <div class="card"><h3 style="margin:0 0 4px">Sources</h3><p class="note" style="margin:0 0 10px">Every figure above, with publisher, scope and link.</p>
+  <div class="scroll"><table class="stack src"><thead><tr><th>Segment</th><th>Publisher</th><th>Scope as defined</th><th class="n">Value</th><th>Year</th><th>Link</th></tr></thead><tbody id="szSrc"></tbody></table></div></div>
+</main>
+
+<style>
+.cmp td b{font-weight:600}
+.neg{color:var(--acc)}
+.gmrow{display:grid;grid-template-columns:12em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:.86rem;margin-bottom:8px}
+.gmrow .bar{height:16px;border-radius:4px}
+@media(max-width:600px){.gmrow{grid-template-columns:8em minmax(0,1fr) 4em}}
+</style>
+<main class="view" id="v-comps" hidden>
+ <div class="vh"><div><h2>Listed peers: 23–31% gross margin, against 29–53% assumed here</h2><p>The closest listed peers to this plant, from their 2025 results filed on the Saudi Exchange. Use them to sanity-check prices, margins and scale before you show the plan to a lender.</p></div><span class="note">SAR millions, fiscal year 2025 unless noted.</span></div>
+ <div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 10px">Gross margin: peers vs. this plan's line assumptions</h3><div id="gm"></div><p class="note">Peers sell branded goods through retail with heavy distribution costs; a B2B maker of custom foodservice items can price higher per kg, but lenders will compare you to these numbers.</p></div>
+ <div class="card scroll" style="margin-bottom:16px"><table class="stack cmp"><thead><tr><th>Company</th><th>Ticker</th><th>Why it's comparable</th><th class="n">Revenue</th><th class="n">Gross profit</th><th class="n">GM</th><th class="n">Net profit</th><th class="n">Net margin</th><th>Source</th></tr></thead><tbody id="cmpB"></tbody></table></div>
+ <div class="card"><h3 style="margin:0 0 6px">Segment detail worth knowing</h3><ul id="cmpN" style="margin:0;padding-left:18px"></ul></div>
+</main>
+
+<style>
+.mg td.c{text-align:center;font-weight:700;border-radius:6px;cursor:pointer;border:2px solid var(--bg)}
+.l3{background:var(--ink);color:var(--bg)}.l2{background:color-mix(in srgb,var(--ink) 45%,var(--bg));color:var(--bg)}.l1{background:color-mix(in srgb,var(--ink) 12%,var(--bg))}.l0{background:var(--soft);color:transparent}
+.segs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:16px}
+.seg h3{margin:0 0 4px;font-size:1.02rem}
+.seg dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;margin:8px 0 0;font-size:.84rem}
+.seg dt{color:var(--mut)}.seg dd{margin:0}
+.seg.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+</style>
+<main class="view" id="v-markets" hidden>
+ <div class="vh"><div><h2>Buyer segments by product line</h2><p>Darker cells are stronger fits. Click a segment row to open how they buy.</p></div></div>
+ <div class="scroll card" style="padding:6px"><table class="mg" id="mg"></table></div>
+ <div class="leg"><span><i class="l3"></i>Core target</span><span><i class="l2"></i>Good fit</span><span><i class="l1"></i>Occasional</span><span><i class="l0" style="border:1px solid var(--line)"></i>Not a target</span></div>
+ <div class="segs" id="segs"></div>
+</main>
+
+<style>
+.phs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-bottom:18px}
+.ph{border-top:5px solid var(--c)}
+.ph h3{margin:0;font-size:1.1rem}
+.ph .amt{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;font-size:1.6rem}
+.ph ul{margin:8px 0 0;padding-left:18px;font-size:.86rem}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:.86rem}
+.row .bar{height:18px;border-radius:4px}
+@media(max-width:600px){.row{grid-template-columns:7em minmax(0,1fr) 5.5em}}
+</style>
+<main class="view" id="v-phasing" hidden>
+ <div class="vh"><div><h2>Phasing and capex</h2><p>Lease space for all five lines on day one; equip only the high-margin, low-capex rooms first. Later phases lean on SIDF loans and phase 1 cash flow.</p></div><span class="note">Capex figures are rough estimates excluding land.</span></div>
+ <div class="phs" id="phs"></div>
+ <div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 4px">Equipment capex by line</h3><p class="note" style="margin:0 0 12px">Sum of the main machines listed in each line's route, at default configuration.</p><div class="rows" id="cx"></div></div>
+ <div class="card"><h3 style="margin:0 0 4px">Funding stack</h3><div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>What it funds</th><th>Typical terms</th><th>Phase</th></tr></thead><tbody id="fund"></tbody></table></div></div>
+</main>
+
+<style>
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.cl h3{margin:0 0 8px;font-size:1rem}
+.ci{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:.86rem}
+.ci input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.ci small{display:block;color:var(--mut)}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.prog .bar{flex:1;height:12px}
+.prog .bar i{background:var(--ok)}
+</style>
+<main class="view" id="v-compliance" hidden>
+ <div class="vh"><div><h2>Licences and approvals</h2><p>Tick items as they clear; progress is kept in this browser only.</p></div></div>
+ <div class="prog"><b id="clN" class="d"></b><div class="bar"><i id="clB" style="width:0"></i></div></div>
+ <div class="cl" id="cl"></div>
+ <p class="note">Requirements change; confirm each with the authority or a licensing adviser before filing.</p>
+</main>
+
+<style>
+/* restyle: report look */
+:root{--bg:light-dark(#ffffff,#121212);--soft:light-dark(#f3f3f1,#1c1c1b);--card:light-dark(#ffffff,#121212);--ink:light-dark(#161616,#ececea);--mut:light-dark(#5e5e5b,#a3a3a0);--line:light-dark(#d6d6d2,#3a3a38);--acc:light-dark(#9a2a1c,#e0705f);--ok:light-dark(#2d6a45,#7cc39a);--sau:#a6452f;--bak:#9c7a3e;--swe:#5c4436;--pro:#6e3a4c;--veg:#4d6b3f}
+body{font:15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3,h4,b.d,.kpi .v,.big b,.ph .amt,.tier .big2,.cv h4,.tier h4{font-family:"IBM Plex Sans",system-ui,sans-serif!important;letter-spacing:0}
+.top{background:var(--bg);border-bottom:1px solid var(--ink);padding-block:12px 0;align-items:flex-end}
+.top h1{font-size:1.15rem;font-weight:700}
+.top>div{padding-bottom:10px}
+.nav{gap:0}
+.nav a{border-radius:0;padding:10px 11px 11px;font-weight:500;color:var(--mut);border-bottom:2px solid transparent}
+.nav a:hover{background:none;color:var(--ink)}
+.nav a[aria-current=page]{background:none;color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.vh{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.vh h2{font-size:clamp(1.35rem,2.4vw,1.7rem);font-weight:600;max-width:40ch}
+.card{border:0;border-top:1px solid var(--ink);border-radius:0;padding:12px 0 6px;background:none}
+.card h3{font-size:1rem;font-weight:600}
+.pill{border-radius:0;background:none;border:1px solid var(--line);color:var(--mut);font-weight:500}
+.ccp{border-color:var(--acc);color:var(--acc);background:none}
+th{border-bottom:1px solid var(--ink);font-weight:600;color:var(--ink)}
+.rail button,.ctl button,.fil button,.it,select,input,.fs .fb,.plf select,.plf input[type=number]{border-radius:0!important}
+.rail button{border-color:transparent;border-bottom:1px solid var(--line);padding:9px 6px}
+.rail button[aria-pressed=true]{background:var(--soft);box-shadow:inset 3px 0 0 var(--c);border-color:transparent}
+.rail button i{width:9px;height:9px;border-radius:0}
+.kpi{border-top:1px solid var(--line)}
+.kpi .v{font-weight:600;font-size:1.1rem}
+.st::before{height:2px;top:15px}
+.st .dot{width:32px;height:32px;border-width:2px;font-size:.78rem;font-weight:600}
+.st h3{font-size:.86rem;font-weight:600}
+.it{border-color:var(--line);background:var(--bg)}
+.big{background:none!important;color:var(--ink)!important;border-radius:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:16px}
+.big b{font-weight:600;font-size:clamp(1.5rem,3vw,2rem)}
+.big span{opacity:1;color:var(--mut);font-size:.82rem}
+.ctl button[aria-pressed=true],.fil button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.fil button{border-radius:0}
+.fil input{border-radius:0}
+.tier{border-left:0}
+.tier .big2{font-weight:600;font-size:1.2rem}
+.cv>div{border-radius:0;border-color:var(--line)}
+.cv .vp{background:var(--soft);color:var(--ink);border-color:var(--ink)}
+.ph{border-top:2px solid var(--ink)}
+.ph .amt{font-weight:600;font-size:1.35rem}
+.seg.on{box-shadow:inset 3px 0 0 var(--acc);border-color:var(--ink)}
+.bar{border-radius:0}.bar i{border-radius:0}
+.row .bar,.gmrow .bar{border-radius:0}
+.rg .tr{border-radius:0}.rg .band{border-radius:0}
+.fs .no{border-radius:0;background:none;color:var(--ink);border:1px solid var(--ink)}
+.fs .fb i{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.fs .fb[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--acc);border-color:var(--line)}
+.l3{background:var(--ink)}
+.note{font-size:.78rem}
+.disc{margin:0;padding:9px max(16px,3vw);font-size:.84rem;background:var(--soft);border-bottom:1px solid var(--line);color:var(--ink)}
+.disc::before{content:"Draft. ";font-weight:700}
+</style>
+<script>
+{
+const fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const sar=n=>n>=1e6?'SAR '+fmt(n/1e6,2)+'m':'SAR '+fmt(n/1e3,0)+'k';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const L={
+sau:{n:'Sauces & dressings',c:'var(--sau)',ph:1,lead:'Cooked and emulsified sauces, chilled or hot-filled for longer life. Highest margin, lowest capex: the launch line.',
+ k:{cap:'1,500 kg/shift',temp:'0–4 °C chilled · ambient if hot-filled',life:'30–60 days chilled · 6–9 months ambient',area:'~180 m²',staff:'6 per shift',gm:'~45%'},
+ st:[
+  ['Inputs',[['Vegetable oils','Sunflower or canola in IBCs or 18 L tins'],['Pasteurised egg yolk','Chilled, liquid; certificate of analysis per lot'],['Tahini, garlic, tomato paste','Bulk drums; checked for foreign matter'],['Dairy & cheese','Chilled; for cheese and cream sauces'],['Vinegar, spices, stabilisers','Dry store; xanthan or guar for body'],['Packaging','1 kg pouches, 2–5 kg buckets, squeeze bottles']]],
+  ['Receiving & QC',[['Temperature check','Chilled inputs must arrive at 0–5 °C',1],['Certificates & halal','Supplier CoA, halal certificate, allergen declaration'],['Quarantine & release','QC releases lots before use']]],
+  ['Weigh & dose',[['Recipe scaling','Batch sheets per SKU; check-weighed'],['Allergen sequencing','Run egg-free and sesame-free SKUs first']]],
+  ['Cook / emulsify',[['Steam-jacketed kettle','Cooked sauces to ≥ 85 °C core',1],['Vacuum emulsifier','Mayo-type sauces, no air, stable texture'],['Colloid mill','Smooth tahini and garlic sauces']]],
+  ['Check & fill',[['pH and Brix check','Acidified sauces pH ≤ 4.2 before filling',1],['Piston / pouch filler','Hot-fill ≥ 85 °C or cold-fill into high-care'],['Seal & code','Batch code and best-before printed']]],
+  ['Cool',[['Rapid chill','To below 5 °C within 4 hours',1]]],
+  ['Pack & inspect',[['Metal detection','Every pack; reject bin locked',1],['Label & case','Arabic and English SFDA label']]],
+  ['Store',[['Finished chilled store','0–4 °C, first-expiry-first-out']]],
+  ['Dispatch & buyers',[['Refrigerated van','Same-day routes in Riyadh'],['Restaurant groups & cloud kitchens','Custom and house sauces'],['Hotels & caterers','5 kg buckets']]]
+ ],
+ ccp:[['Cooking','Pathogen survival','Core ≥ 85 °C, logged per batch'],['pH check','C. botulinum in acidified sauces','pH ≤ 4.2'],['Chilling','Bacterial growth','< 5 °C within 4 h'],['Metal detection','Metal fragments','Fe 2.0 mm, non-Fe 2.5 mm, SS 3.0 mm']],
+ modes:{std:{n:'Standard (kettle + emulsifier)',kgph:190,staff:6,kw:95,m:[['Steam-jacketed tilting kettle 300 L',95000,36],['Vacuum emulsifier 200 L',150000,22],['Colloid mill',40000,7.5],['Stainless mixing tanks',30000,3],['Piston filler semi-auto',35000,1.5],['Pouch filler-sealer',85000,4],['Metal detector',45000,1],['pH / lab kit',15000,0.5],['Label printer & scales',18000,1]]}},
+ price:18,vc:9.5},
+bak:{n:'Bakery & dough',c:'var(--bak)',ph:2,lead:'Frozen dough balls and par-baked buns and flatbreads. Big volumes for pizza, burger and sandwich concepts.',
+ k:{cap:'1,200 kg/shift',temp:'−18 °C frozen',life:'6–9 months frozen',area:'~180 m²',staff:'7 per shift',gm:'~45%'},
+ st:[
+  ['Inputs',[['Flour','Bulk bags or silo later; moisture checked'],['Yeast & improvers','Chilled yeast; enzyme improvers'],['Butter, oil, sugar, salt','Dry and chilled stores'],['Sesame & toppings','Allergen-controlled bins']]],
+  ['Receiving & QC',[['Flour sieve & check','Pest and foreign matter',0],['Allergen labelling','Sesame, milk, egg tagged at entry']]],
+  ['Sift & scale',[['Flour sifter','Removes foreign bodies before mixing'],['Ingredient scaling','Batch sheet per product']]],
+  ['Mix',[['Spiral mixer 120 kg','Dough to 24–26 °C target'],['Water chiller','Controls dough temperature']]],
+  ['Divide & shape',[['Divider-rounder','Dough balls ±2 g'],['Sheeter','Flatbreads and bases']]],
+  ['Proof & par-bake',[['Proofer','Buns only; dough balls skip this'],['Rack oven','Par-bake to set crumb, ~70% bake']]],
+  ['Cool & freeze',[['Ambient cool','To 30 °C before freezing'],['Blast freezer','−35 °C air, core to −18 °C',1]]],
+  ['Pack & inspect',[['Bag & box','Food-grade liners, cartons'],['Metal detection','Every case',1]]],
+  ['Store & buyers',[['Frozen store','−18 °C or colder'],['Pizza & burger chains','Dough balls, brioche buns'],['Cafés & hotels','Croissant dough later']]]
+ ],
+ ccp:[['Blast freezing','Quality and microbial growth','Core −18 °C within set time'],['Metal detection','Metal fragments','Fe 2.0 mm, non-Fe 2.5 mm, SS 3.0 mm']],
+ modes:{std:{n:'Dough balls + par-baked buns',kgph:150,staff:7,kw:110,m:[['Flour sifter',25000,2],['Spiral mixer 120 kg',75000,11],['Water chiller',30000,5],['Divider-rounder',60000,3],['Dough sheeter',45000,2],['Proofer',40000,6],['Rack oven (gas)',180000,8],['Bagging & sealer',20000,1],['Metal detector',45000,1]]}},
+ price:10,vc:5},
+swe:{n:'Sweets & desserts',c:'var(--swe)',ph:1,lead:'Frozen portioned desserts for cafés and restaurants: cheesecake, lava cake, brownies, kunafa bases.',
+ k:{cap:'600 kg/shift',temp:'−18 °C frozen',life:'6–12 months frozen',area:'~140 m²',staff:'6 per shift',gm:'~50%'},
+ st:[
+  ['Inputs',[['Cream cheese & cream','Chilled dairy, 0–5 °C'],['Couverture chocolate','Dry, cool store'],['Flour, sugar, eggs, butter','Shared with bakery stores'],['Kunafa pastry & nuts','Nut allergen bins']]],
+  ['Receiving & QC',[['Chilled dairy temperature','0–5 °C on arrival',1],['Nut segregation','Separate store and scoops']]],
+  ['Mix',[['Planetary mixer 80 L','Batters and fillings'],['Chocolate tempering','For ganache and coating']]],
+  ['Deposit & bake',[['Depositor','Even portions into moulds'],['Convection ovens','Bake to core ≥ 72 °C for egg-based items',1]]],
+  ['Cool & freeze',[['Blast chill then freeze','Through danger zone fast',1]]],
+  ['Portion & pack',[['Ultrasonic cutter','Clean slices from frozen slab'],['Tray & lid packing','Retail-ready or 12-portion trays'],['Metal detection','Every case',1]]],
+  ['Store & buyers',[['Frozen store','−18 °C'],['Cafés & coffee chains','Slices and cups'],['Restaurants & hotels','Plated-dessert components']]]
+ ],
+ ccp:[['Baking','Egg pathogens','Core ≥ 72 °C'],['Chilling','Bacterial growth','< 5 °C within 4 h, then freeze'],['Metal detection','Metal fragments','Fe 2.0 mm, non-Fe 2.5 mm, SS 3.0 mm']],
+ modes:{std:{n:'Standard dessert room',kgph:75,staff:6,kw:70,m:[['Planetary mixer 80 L',55000,4],['Depositor',70000,2],['Convection ovens × 2',120000,36],['Chocolate tempering unit',35000,3],['Ultrasonic cutter',90000,2],['Packing table & sealer',20000,1],['Metal detector',45000,1]]}},
+ price:38,vc:18},
+pro:{n:'Marinated proteins',c:'var(--pro)',ph:2,lead:'Ready-to-cook marinated chicken, beef and lamb: shawarma, kebab mixes and portioned steaks. A separate red zone with its own staff.',
+ k:{cap:'1,500 kg/shift',temp:'0–2 °C chilled · −18 °C frozen',life:'7–10 days chilled · 9–12 months frozen',area:'~140 m²',staff:'8 per shift',gm:'~30%'},
+ st:[
+  ['Inputs',[['Chilled halal chicken','Local integrators; daily delivery'],['Frozen halal beef & lamb','Imported; halal and health certificates'],['Marinades','Made in the sauce kitchen, delivered sealed'],['Packaging','Vacuum and MAP trays']]],
+  ['Receiving & QC',[['Temperature check','Chilled meat ≤ 4 °C, frozen ≤ −18 °C',1],['Halal & health certificates','Checked every lot'],['Separate raw dock','No crossing with ready-to-eat goods']]],
+  ['Raw store',[['Chilled raw store','0–2 °C, meat only'],['Tempering','Frozen meat thawed under control']]],
+  ['Cut & portion',[['Room at ≤ 10 °C','Bandsaw, slicer, dicer',1],['Mincer','Kebab and kofta mixes']]],
+  ['Marinate',[['Vacuum tumbler','20–40 min, even uptake'],['Check-weigh marinade','Recipe and salt control']]],
+  ['Pack',[['Thermoformer / vacuum packer','Vacuum or MAP'],['Check-weigher','Fixed-weight packs'],['Metal detection','Every pack',1]]],
+  ['Chill or freeze',[['Chill to 0–2 °C','Chilled range',1],['Blast freeze','Frozen range to −18 °C']]],
+  ['Store & buyers',[['Separate meat cold rooms','Never with ready-to-eat'],['Shawarma & grill chains','Marinated chicken'],['Caterers','Frozen kebab mixes']]]
+ ],
+ ccp:[['Receiving','Pathogen growth','Chilled ≤ 4 °C; frozen ≤ −18 °C'],['Processing room','Pathogen growth','Room ≤ 10 °C, product ≤ 7 °C'],['Chilling','Pathogen growth','Product 0–2 °C within set time'],['Metal detection','Metal and bone fragments','Fe 2.0 mm, non-Fe 2.5 mm, SS 3.0 mm']],
+ modes:{std:{n:'Chilled + frozen range',kgph:190,staff:8,kw:85,m:[['Vacuum tumbler 500 L',90000,5],['Bandsaw',25000,2],['Slicer / dicer',120000,4],['Mincer',30000,5],['Thermoformer packer',180000,15],['Check-weigher',40000,1],['Metal detector',45000,1],['Raw chilled room fit-out',120000,12]]}},
+ price:34,vc:24},
+veg:{n:'Frozen vegetables',c:'var(--veg)',ph:3,lead:'Mixes for restaurants and caterers: stir-fry, shawarma vegetables, okra and molokhia. Start by blending and repacking bulk frozen vegetables; add your own IQF line later.',
+ k:{cap:'2,500 kg/shift (IQF) · 3,000 kg/shift (repack)',temp:'−18 °C frozen',life:'18–24 months',area:'~220 m²',staff:'10 per shift',gm:'~25–33%'},
+ st:[
+  ['Inputs',[['Fresh produce','Local farms; for the IQF route'],['Bulk IQF vegetables','10–20 kg cartons; for the repack route'],['Packaging','1 kg and 2.5 kg bags, cartons']]],
+  ['Receiving & QC',[['Produce grading','Size, defects, pesticide records'],['Frozen bulk check','≤ −18 °C on arrival',1]]],
+  ['Wash & cut',[['Washer','Chlorinated or peracetic wash',1],['Dicer','Cubes, strips, slices']]],
+  ['Blanch',[['Blancher','Time and temperature per vegetable',1],['Cooling & dewatering','Stops cooking, removes water']]],
+  ['IQF freeze',[['IQF tunnel 500 kg/h','Free-flowing frozen pieces at −35 °C']]],
+  ['Blend & pack',[['Combination weigher','Accurate mixed blends'],['VFFS bagger','Bags 1–2.5 kg'],['Metal detection','Every bag',1]]],
+  ['Store & buyers',[['Frozen store','−18 °C'],['Caterers & Hajj/Umrah kitchens','2.5 kg bags in volume'],['Restaurant groups','Prepped blends save labour']]]
+ ],
+ ccp:[['Washing','Pathogens on produce','Sanitiser concentration logged hourly'],['Blanching','Enzymes and pathogens','Time and temperature per product spec'],['Metal detection','Metal fragments','Fe 2.0 mm, non-Fe 2.5 mm, SS 3.0 mm']],
+ modes:{rep:{n:'Repack & blend (phase 3a)',kgph:375,staff:6,kw:30,m:[['Combination weigher',220000,3],['VFFS bagger',160000,5],['Metal detector',45000,1],['Mixing conveyor',40000,2]]},
+  iqf:{n:'Full IQF line (phase 3b)',kgph:310,staff:10,kw:260,m:[['Washer',60000,6],['Dicer',140000,5],['Blancher',150000,60],['Cooler & dewaterer',70000,8],['IQF tunnel 500 kg/h',1200000,120],['Combination weigher',220000,3],['VFFS bagger',160000,5],['Metal detector',45000,1]]}},
+ price:9,vc:6}
+};
+const keys=Object.keys(L);
+
+/* ---------- router ---------- */
+const views=['overview','map','layout','planner','catalogue','model','size','comps','markets','phasing','compliance'];
+function route(){const h=(location.hash||'#overview').slice(1);const v=views.includes(h)?h:'overview';views.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);document.querySelectorAll('.nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));if(v==='layout')drawFP();}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+/* ---------- value chain ---------- */
+let cur='sau';
+const rail=document.getElementById('rail');
+rail.innerHTML=keys.map(k=>`<button type="button" data-k="${k}" style="--c:${L[k].c}"><i></i><span><b>${L[k].n}</b><small>Phase ${L[k].ph}</small></span></button>`).join('');
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;drawMap()}});
+function drawMap(){
+ const d=L[cur];
+ rail.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur));
+ document.getElementById('mTitle').textContent='Value chain: '+d.n;
+ document.getElementById('mLead').textContent=d.lead;
+ const kk=[['Capacity',d.k.cap],['Storage',d.k.temp],['Shelf life',d.k.life],['Floor area',d.k.area],['Staff',d.k.staff],['Gross margin',d.k.gm]];
+ const km=document.getElementById('mKpi');km.style.setProperty('--c',d.c);
+ km.innerHTML=kk.map(x=>`<div class="kpi" style="--c:${d.c}"><div class="l">${x[0]}</div><div class="v" style="font-size:${x[1].length>22?'.95rem':'1.25rem'}">${esc(x[1])}</div></div>`).join('');
+ const r=document.getElementById('route');r.style.setProperty('--c',d.c);
+ r.innerHTML=d.st.map((s,i)=>`<div class="st" style="--c:${d.c}"><div class="dot">${i+1}</div><h3>${esc(s[0])}</h3>${s[1].map((it,j)=>`<button type="button" class="it" data-s="${i}" data-i="${j}">${esc(it[0])}${it[2]?'<br><span class="pill ccp">CCP</span>':''}</button>`).join('')}</div>`).join('');
+ document.getElementById('mCcp').innerHTML=d.ccp.map(c=>`<tr><td data-l="Step"><b>${esc(c[0])}</b></td><td data-l="Hazard">${esc(c[1])}</td><td data-l="Limit">${esc(c[2])}</td></tr>`).join('');
+ const md=Object.values(d.modes)[0];
+ document.getElementById('mDetail').innerHTML=`<h3>${esc(d.n)}: main equipment</h3><table><thead><tr><th>Machine</th><th class="n">Approx. SAR</th><th class="n">kW</th></tr></thead><tbody>${md.m.map(m=>`<tr><td>${esc(m[0])}</td><td class="n">${fmt(m[1])}</td><td class="n">${m[2]}</td></tr>`).join('')}<tr><td><b>Total (${esc(md.n)})</b></td><td class="n"><b>${fmt(md.m.reduce((a,m)=>a+m[1],0))}</b></td><td class="n"><b>${md.m.reduce((a,m)=>a+m[2],0)}</b></td></tr></tbody></table><p class="note">Pick a station item above for its detail.</p>`;
+}
+document.getElementById('route').addEventListener('click',e=>{const b=e.target.closest('.it');if(!b)return;const d=L[cur];const s=d.st[+b.dataset.s];const it=s[1][+b.dataset.i];
+ const cc=d.ccp.find(c=>it[0].toLowerCase().includes(c[0].toLowerCase().split(' ')[0])||s[0].toLowerCase().includes(c[0].toLowerCase().split(' ')[0]));
+ document.getElementById('mDetail').innerHTML=`<p class="note" style="margin:0">Station ${+b.dataset.s+1} · ${esc(s[0])}</p><h3>${esc(it[0])}</h3><p>${esc(it[1])}</p>${it[2]?`<p><span class="pill ccp">Critical control point</span></p>${cc?`<p><b>Limit:</b> ${esc(cc[2])}<br><b>Hazard:</b> ${esc(cc[1])}</p>`:''}<p class="note">Monitor and record every batch; define corrective action and verification in the HACCP plan.</p>`:''}<p class="note">Other items at this station: ${s[1].filter(x=>x!==it).map(x=>esc(x[0])).join(', ')||'none'}.</p>`;
+ document.getElementById('mDetail').scrollIntoView({block:'nearest'});});
+
+/* ---------- floor plan ---------- */
+const Z=[
+ ['dockA','Dock A: dry & chilled goods',0,0,8,10,'low',1,'all','Ambient','Two levellers; dry and chilled inputs'],
+ ['ingC','Ingredient chilled store',0,10,8,16,'store',1,'all','0–4 °C','Dairy, egg, yeast, marinades in transit'],
+ ['dockB','Dock B: raw meat & produce',0,26,8,10,'raw',2,'pro veg','≤ 4 °C','Separate raw entrance; no crossing with ready-to-eat'],
+ ['dry','Dry store',8,0,12,8,'store',1,'all','Ambient, < 25 °C','Flour, sugar, oils, spices; allergen bays'],
+ ['pkg','Packaging store',20,0,8,8,'store',1,'all','Ambient','Pouches, buckets, trays, cartons'],
+ ['lab','QC lab',28,0,6,8,'low',1,'all','Ambient','pH, Brix, salt, moisture, swabs, retained samples'],
+ ['chg','Changing: green zone',34,0,8,8,'low',1,'sau swe bak','Ambient','Staff for high-care and bakery; hand-wash and boot wash'],
+ ['off','Office & canteen',42,0,10,8,'low',1,'all','Ambient','Planning, sales, admin'],
+ ['ut','Utilities',52,0,12,8,'low',1,'all','Plant room','Refrigeration plant, boiler or steam generator, compressor, generator, water treatment'],
+ ['sk','Sauce kitchen',8,8,12,9,'low',1,'sau','Ambient','Kettles, emulsifier, colloid mill'],
+ ['sf','Sauce filling: high-care',20,8,8,9,'hc',1,'sau','≤ 12 °C','Cold-fill and sealing after cooking'],
+ ['sw','Sweets room: high-care',28,8,16,9,'hc',1,'swe','≤ 15 °C','Mixing, depositing, baking, cutting desserts'],
+ ['bk','Bakery & dough',8,17,20,9,'low',2,'bak','Ambient, dough at 24–26 °C','Mixers, divider, sheeter, proofer, rack oven'],
+ ['ph','Packing hall',28,17,16,9,'low',1,'all','≤ 15 °C','Labelling, case packing, metal detection for all lines'],
+ ['pr','Protein room: raw',8,26,10,10,'raw',2,'pro','≤ 10 °C','Cutting, mincing, tumbling, vacuum packing'],
+ ['rc','Changing: red zone',18,26,4,10,'raw',2,'pro veg','Ambient','Raw-zone staff only; different uniform colour'],
+ ['vg','Vegetable line',22,26,22,10,'raw',3,'veg','Ambient / −35 °C tunnel','Wash, cut, blanch, IQF, blend and bag'],
+ ['bf','Blast freezers',44,8,8,9,'store',1,'all','−35 °C air','Shared by sweets, bakery, protein'],
+ ['cs','Finished chilled store',44,17,8,9,'store',1,'sau pro','0–4 °C','Sauces and chilled proteins (meat on separate racks)'],
+ ['fs','Frozen store',52,8,12,18,'store',1,'all','−18 °C or colder','About 600 pallet positions'],
+ ['ds','Dispatch',44,26,20,10,'low',1,'all','Chilled dock ≤ 12 °C','Order picking and loading to refrigerated vans']
+];
+const HY={low:['Low-risk / general','#d9d4cb'],hc:['High-care (ready-to-eat)','#7fbf8e'],raw:['Raw zone (meat & produce)','#e48a7c'],store:['Storage','#9cc0da']};
+const PH={1:['Phase 1','#c8371e'],2:['Phase 2','#b7832f'],3:['Phase 3','#3f7f3a']};
+const LC={sau:'#c8371e',bak:'#b7832f',swe:'#6b3e2e',pro:'#8e2c48',veg:'#3f7f3a',all:'#8a857c'};
+const FL=[['#2f6690',['dockA','dry','sk','sf','ph','cs','ds']],['#2f6690',['dockA','dry','sw','bf','fs','ds']],['#2f6690',['dry','bk','bf']],['#a8235a',['dockB','pr','bf']],['#a8235a',['dockB','vg','fs']]];
+let fpMode='hyg',fpFlow=true;
+const zc=z=>fpMode==='hyg'?HY[z[6]][1]:fpMode==='phase'?PH[z[7]][1]:LC[z[8].split(' ')[0]];
+function drawFP(){
+ const s=document.getElementById('fp');const W=s.clientWidth||900,H=s.clientHeight||530;if(!W)return;
+ const sx=W/64,sy=H/38,oy=1*sy;
+ const cen=id=>{const z=Z.find(q=>q[0]===id);return[(z[2]+z[4]/2)*sx,(z[3]+z[5]/2)*sy+oy]};
+ let h=Z.map(z=>{const x=z[2]*sx,y=z[3]*sy+oy,w=z[4]*sx,hh=z[5]*sy;const op=fpMode==='phase'?1:1;return`<g class="z" data-id="${z[0]}" tabindex="0"><rect x="${x+1}" y="${y+1}" width="${w-2}" height="${hh-2}" rx="3" fill="${zc(z)}" fill-opacity="${fpMode==='hyg'?.85:.55}" stroke="var(--bg)" stroke-width="2"/></g>`}).join('');
+ if(fpFlow)h+=FL.map(f=>`<polyline points="${f[1].map(id=>cen(id).join(',')).join(' ')}" fill="none" stroke="${f[0]}" stroke-width="2.5" stroke-dasharray="7 5" stroke-opacity=".85" marker-end="url(#ar${f[0].slice(1)})"/>`).join('');
+ h+=Z.map(z=>{const x=z[2]*sx+6,y=z[3]*sy+oy+16,w=z[4]*sx;const nm=z[1].split(':')[0];const fs=w<70?10:12;const t=w<55?nm.split(' ')[0]:nm;return`<text x="${x}" y="${y}" fill="var(--ink)" style="font-size:${fs}px;font-weight:600">${esc(t)}</text><text x="${x}" y="${y+14}" fill="var(--mut)" style="font-size:10px">${z[4]*z[5]} m²</text>`}).join('');
+ const mk=[...new Set(FL.map(f=>f[0]))].map(c=>`<marker id="ar${c.slice(1)}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('');
+ h=`<defs>${mk}</defs><text x="4" y="${oy-4}" fill="var(--mut)" style="font-size:11px">North wall · offices and utilities</text>`+h;
+ s.innerHTML=h;
+ const lg=fpMode==='hyg'?Object.values(HY):fpMode==='phase'?Object.values(PH):Object.keys(LC).map(k=>[k==='all'?'Shared':L[k].n,LC[k]]);
+ document.getElementById('fpLeg').innerHTML=lg.map(x=>`<span><i style="background:${x[1]}"></i>${x[0]}</span>`).join('')+(fpFlow?'<span><i style="background:none;border-top:3px dashed #2f6690;height:0;width:20px"></i>Ready-to-eat flow</span><span><i style="background:none;border-top:3px dashed #a8235a;height:0;width:20px"></i>Raw flow</span>':'');
+}
+const totA=Z.reduce((a,z)=>a+z[4]*z[5],0);
+const byP=[1,2,3].map(p=>Z.filter(z=>z[7]===p).reduce((a,z)=>a+z[4]*z[5],0));
+document.getElementById('fpTot').innerHTML=`<table><tbody><tr><td>Total floor</td><td class="n">${fmt(totA)} m²</td></tr>${byP.map((a,i)=>`<tr><td>Fitted in phase ${i+1}</td><td class="n">${fmt(a)} m²</td></tr>`).join('')}</tbody></table>`;
+const fpd=document.getElementById('fpDet');const fpBase=fpd.innerHTML;
+function showZ(id){const z=Z.find(q=>q[0]===id);if(!z)return;fpd.innerHTML=`<p class="note" style="margin:0">${HY[z[6]][0]} · Phase ${z[7]}</p><h3 style="margin:2px 0 8px">${esc(z[1])}</h3><table><tbody><tr><td>Area</td><td class="n">${z[4]*z[5]} m²</td></tr><tr><td>Temperature</td><td class="n" style="white-space:normal">${esc(z[9])}</td></tr><tr><td>Lines served</td><td style="text-align:right">${z[8]==='all'?'All lines':z[8].split(' ').map(k=>esc(L[k].n)).join(', ')}</td></tr></tbody></table><p>${esc(z[10])}</p><button type="button" class="pill" id="fpBack" style="cursor:pointer;border:1px solid var(--line);padding:8px 12px">Back to totals</button>`;document.getElementById('fpBack').onclick=()=>{fpd.innerHTML=fpBase};}
+const fpS=document.getElementById('fp');
+fpS.addEventListener('click',e=>{const g=e.target.closest('.z');if(g)showZ(g.dataset.id)});
+fpS.addEventListener('keydown',e=>{if(e.key==='Enter'){const g=e.target.closest('.z');if(g)showZ(g.dataset.id)}});
+document.getElementById('fpCtl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){fpMode=b.dataset.m;document.querySelectorAll('#fpCtl [data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))}else{fpFlow=!fpFlow;b.setAttribute('aria-pressed',fpFlow)}drawFP()});
+const fpRo=new ResizeObserver(drawFP);fpRo.observe(fpS);
+
+/* ---------- planner ---------- */
+const pl=id=>document.getElementById(id);
+pl('pLine').innerHTML=keys.map(k=>`<option value="${k}">${L[k].n}</option>`).join('');
+function setModes(){const d=L[pl('pLine').value];const ms=Object.entries(d.modes);pl('pMode').innerHTML=ms.map(([k,m])=>`<option value="${k}">${m.n}</option>`).join('');pl('pPr').value=d.price;pl('pVc').value=d.vc;}
+function calc(){
+ const k=pl('pLine').value,d=L[k],m=d.modes[pl('pMode').value]||Object.values(d.modes)[0];
+ const sh=+pl('pSh').value,u=+pl('pU').value/100,days=+pl('pDays').value||290,pr=+pl('pPr').value||0,vc=+pl('pVc').value||0,sal=+pl('pSal').value||6500;
+ pl('pUv').textContent=Math.round(u*100)+'%';
+ const kgDay=m.kgph*8*sh*u,t=kgDay*days/1000,rev=kgDay*days*pr,var_=kgDay*days*vc,gp=rev-var_;
+ const staff=m.staff*sh+2,lab=staff*sal*12,capex=m.m.reduce((a,x)=>a+x[1],0),kw=m.m.reduce((a,x)=>a+x[2],0);
+ const energy=kw*0.6*8*sh*days*0.18,contrib=gp-lab-energy,pb=contrib>0?capex/contrib:null,gm=rev?gp/rev:0;
+ const out=pl('pOut');out.style.setProperty('--c',d.c);
+ out.innerHTML=`<div class="big" style="--c:${d.c}"><div><span>Line contribution a year</span><br><b>${contrib>=0?sar(contrib):'− '+sar(-contrib)}</b></div><div><span>Equipment payback</span><br><b>${pb?fmt(pb,1)+' yrs':'n/a'}</b></div></div>
+ <div class="res">${[['Output per day',fmt(kgDay)+' kg'],['Output per year',fmt(t)+' t'],['Revenue',sar(rev)],['Gross margin',fmt(gm*100)+'%'],['Line staff',staff+' people'],['Labour cost',sar(lab)],['Connected power',fmt(kw)+' kW'],['Energy est.',sar(energy)],['Equipment capex',sar(capex)]].map(x=>`<div class="kpi" style="--c:${d.c}"><div class="l">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('')}</div>
+ <div class="card" style="margin-bottom:14px"><h3 style="margin:0 0 8px">Where each riyal of revenue goes</h3>${[['Ingredients & packaging',var_],['Line labour',lab],['Energy',energy],['Contribution',Math.max(contrib,0)]].map(x=>`<div class="row" style="margin-bottom:6px"><span>${x[0]}</span><div class="bar"><i style="width:${rev?Math.max(0,x[1]/rev*100):0}%;background:${x[0]==='Contribution'?'var(--ok)':d.c}"></i></div><span class="n" style="text-align:right">${rev?fmt(x[1]/rev*100):0}%</span></div>`).join('')}</div>
+ <div class="card scroll"><h3 style="margin:0 0 8px">Machines for this configuration</h3><table><thead><tr><th>Machine</th><th class="n">Approx. SAR</th><th class="n">kW</th></tr></thead><tbody>${m.m.map(x=>`<tr><td>${esc(x[0])}</td><td class="n">${fmt(x[1])}</td><td class="n">${x[2]}</td></tr>`).join('')}</tbody></table>
+ <p class="note">Contribution = gross profit minus line labour (operators plus 2 supervisors/QC) and energy at 60% load, SAR 0.18/kWh. Excludes rent, shared utilities, overheads, depreciation and financing.</p></div>`;
+ try{localStorage.setItem('fp-plan',JSON.stringify({k,mode:pl('pMode').value,sh,u:u*100,days,pr,vc,sal}))}catch(e){}
+}
+pl('pLine').addEventListener('change',()=>{setModes();calc()});
+['pMode','pSh','pU','pDays','pPr','pVc','pSal'].forEach(id=>pl(id).addEventListener('input',calc));
+pl('pReset').addEventListener('click',()=>{setModes();pl('pSh').value=2;pl('pU').value=65;pl('pDays').value=290;pl('pSal').value=6500;calc()});
+(()=>{let s=null;try{s=JSON.parse(localStorage.getItem('fp-plan'))}catch(e){}if(s&&L[s.k]){pl('pLine').value=s.k;setModes();pl('pMode').value=s.mode;pl('pSh').value=s.sh;pl('pU').value=s.u;pl('pDays').value=s.days;pl('pPr').value=s.pr;pl('pVc').value=s.vc;pl('pSal').value=s.sal}else setModes();calc()})();
+
+/* ---------- catalogue ---------- */
+const P=[
+['Garlic toum','sau','1 kg pouch, 5 kg bucket','Chilled','45 days','Egg-free','Shawarma, grills',16,1],
+['Tahini sauce','sau','1 kg pouch, 5 kg bucket','Chilled','45 days','Sesame','Shawarma, falafel, grills',17,1],
+['Burger sauce','sau','1 kg pouch, squeeze bottle','Chilled','60 days','Egg, mustard','Burger & QSR',15,1],
+['Cheese sauce','sau','2 kg bag-in-box','Chilled','30 days','Milk','Burger, fries, pasta',22,1],
+['Peppercorn sauce','sau','1 kg pouch','Chilled','30 days','Milk','Steakhouses, casual dining',24,1],
+['Chipotle mayo','sau','1 kg pouch','Chilled','60 days','Egg','Burger, Tex-Mex',17,1],
+['Tomato & basil base','sau','2.5 kg pouch, hot-filled','Ambient','9 months','None','Pizza, pasta',12,1],
+['Caesar dressing','sau','1 kg bottle','Chilled','45 days','Egg, milk, fish','Cafés, hotels',20,1],
+['Honey mustard','sau','1 kg pouch','Chilled','60 days','Mustard, egg','QSR, cafés',18,1],
+['Custom house sauce','sau','To spec','Chilled or ambient','To spec','To spec','Restaurant groups under NDA',22,1],
+['Baked cheesecake','swe','12-slice tray','Frozen','9 months','Milk, egg, gluten','Cafés, coffee chains',45,1],
+['Chocolate lava cake','swe','12 × 100 g','Frozen','9 months','Milk, egg, gluten','Casual dining, delivery',40,1],
+['Brownie slab','swe','2 kg slab, pre-cut','Frozen','12 months','Milk, egg, gluten, nuts','Cafés',34,1],
+['Kunafa base','swe','Ready-to-bake trays','Frozen','6 months','Milk, gluten, nuts','Arabic dessert concepts, hotels',36,1],
+['Tiramisu cups','swe','12 × 120 g','Frozen','6 months','Milk, egg, gluten','Cafés, catering',42,1],
+['Halawa cubes','swe','1 kg tub','Ambient','9 months','Sesame, nuts','Hotels breakfast',30,1],
+['Pizza dough balls 250 g','bak','40 per case','Frozen','6 months','Gluten','Pizza chains, cloud kitchens',8,2],
+['Brioche burger buns','bak','48 per case, par-baked','Frozen','6 months','Gluten, milk, egg, sesame','Burger chains',12,2],
+['Flatbread / saj dough','bak','50 per case','Frozen','6 months','Gluten','Shawarma, wraps',8,2],
+['Par-baked baguette','bak','30 per case','Frozen','9 months','Gluten','Sandwich cafés, hotels',10,2],
+['Croissant dough (unbaked)','bak','60 per case','Frozen','9 months','Gluten, milk','Cafés, hotels',22,2],
+['Chicken shawarma, marinated','pro','5 kg vacuum','Chilled / frozen','8 days / 12 months','Milk, mustard','Shawarma chains',30,2],
+['Chicken tikka cubes','pro','2.5 kg vacuum','Chilled / frozen','8 days / 12 months','Milk','Grills, Indian concepts',32,2],
+['Beef kebab mix','pro','2.5 kg vacuum','Frozen','12 months','None','Grills, caterers',38,2],
+['Lamb kofta','pro','2.5 kg vacuum','Frozen','12 months','None','Arabic grills, hotels',42,2],
+['Marinated steak portions','pro','Portioned vacuum','Chilled','10 days','Mustard','Steakhouses',75,2],
+['Beef shawarma, marinated','pro','5 kg vacuum','Chilled / frozen','8 days / 12 months','Milk','Shawarma chains',40,2],
+['Stir-fry mix','veg','2.5 kg bag','Frozen','24 months','None','Asian concepts, caterers',8,3],
+['Shawarma vegetables','veg','2.5 kg bag','Frozen','18 months','None','Shawarma chains',9,3],
+['Okra, trimmed','veg','1 kg / 2.5 kg bag','Frozen','24 months','None','Arabic kitchens, caterers',10,3],
+['Molokhia, chopped','veg','400 g / 2.5 kg','Frozen','24 months','None','Arabic kitchens, retail',9,3],
+['Mixed vegetables','veg','2.5 kg bag','Frozen','24 months','None','Caterers, Hajj/Umrah',7,3],
+['Grilled peppers & onion','veg','1 kg bag','Frozen','18 months','None','Fajita, sandwich concepts',12,3],
+['Fries-cut potatoes, blanched','veg','2.5 kg bag','Frozen','18 months','None','QSR, caterers',6,3]
+];
+let cF='all',cQ='';
+const cFil=document.getElementById('cFil');
+cFil.innerHTML=[['all','All lines','var(--ink)'],...keys.map(k=>[k,L[k].n,L[k].c])].map(x=>`<button type="button" data-f="${x[0]}" style="--c:${x[2]}">${x[1]}</button>`).join('')+'<input type="search" id="cQ" placeholder="Search product, buyer, allergen" aria-label="Search products">';
+function drawCat(){cFil.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===cF));
+ const rows=P.filter(p=>(cF==='all'||p[1]===cF)&&(!cQ||p.join(' ').toLowerCase().includes(cQ)));
+ document.getElementById('cBody').innerHTML=rows.length?rows.map(p=>`<tr><td data-l="Product"><b>${esc(p[0])}</b></td><td data-l="Line"><span class="sw" style="background:${L[p[1]].c}"></span>${esc(L[p[1]].n)}</td><td data-l="Pack">${esc(p[2])}</td><td data-l="Storage">${esc(p[3])}</td><td data-l="Shelf life">${esc(p[4])}</td><td data-l="Allergens">${esc(p[5])}</td><td data-l="Buyers">${esc(p[6])}</td><td class="n" data-l="SAR/kg">${p[7]}</td><td data-l="Phase">${p[8]}</td></tr>`).join(''):'<tr><td colspan="9">No products match.</td></tr>';}
+cFil.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cF=b.dataset.f;drawCat()}});
+pl('cQ').addEventListener('input',e=>{cQ=e.target.value.trim().toLowerCase();drawCat()});
+
+/* ---------- markets ---------- */
+const S=[
+['Mid-size restaurant groups (3–30 outlets)',{sau:3,bak:2,swe:3,pro:3,veg:2},'Custom sauces, desserts, marinated proteins','1 kg pouches, 5 kg buckets, vacuum packs','Exact recipe match, consistency across branches, labour saved','30–60 days','Start with one sauce, then add lines. Central purchasing or the owner decides.'],
+['QSR & burger chains',{sau:3,bak:3,swe:1,pro:2,veg:2},'Burger sauce, cheese sauce, buns, dough balls','Fixed specs, palletised','Price per portion, audit-ready supplier, on-time delivery','60–90 days','Pass their supplier audit (FSSC 22000 helps); pilot in a few stores.'],
+['Franchisees of international brands',{sau:1,bak:1,swe:1,pro:1,veg:1},'Only approved items; local substitutes when imports fail','As per brand spec','Brand approval, documentation','60–90 days','Long approval cycle; target items the brand allows local suppliers for.'],
+['Cloud kitchens & virtual brands',{sau:3,bak:3,swe:2,pro:3,veg:1},'Ready components to run many menus from one kitchen','Small packs, fast restock','Speed, low minimum orders, menu variety','Weekly or 30 days','Bundle by cuisine; same-day delivery; credit limits essential.'],
+['Cafés & coffee chains',{sau:2,bak:2,swe:3,pro:1,veg:0},'Cheesecake, lava cake, brownies, croissant dough, dressings','Portion trays','Look on the counter, shelf life, consistent slices','30–60 days','Free tasting kits; supply display-ready formats.'],
+['Hotels & resorts',{sau:2,bak:3,swe:3,pro:2,veg:2},'Buffet bases, breakfast bakery, desserts, dressings','Bulk catering packs','Certifications, range breadth, reliable volume','60–90 days','Get on procurement lists; ISO 22000 or FSSC 22000 often required.'],
+['Caterers & Hajj/Umrah kitchens',{sau:2,bak:2,swe:1,pro:3,veg:3},'Frozen vegetables, kebab mixes, sauces in volume','2.5–10 kg bags, buckets','Price per kg, capacity in peak season, halal assurance','Tender-based, 60–120 days','Pre-book capacity before the seasons; watch payment terms.'],
+['Events & seasonal concessions',{sau:2,bak:2,swe:2,pro:2,veg:1},'Quick-serve components for pop-up kitchens','Ready-to-heat packs','Speed and volume over short windows','Upfront or 30 days','Contract per season; use spare capacity between peaks.'],
+['Retail supermarkets (later)',{sau:2,bak:1,swe:2,pro:1,veg:2},'Hero sauces, molokhia, desserts under own or private label','Consumer packs','Listing fees, promotions, shelf life','60–90 days plus listing fees','Phase 3+: only after the brand is known in foodservice.']
+];
+let sSel=-1;
+function drawMk(){const mg=document.getElementById('mg');
+ mg.innerHTML=`<thead><tr><th>Buyer segment</th>${keys.map(k=>`<th style="text-align:center"><span class="sw" style="background:${L[k].c}"></span>${L[k].n.split(' ')[0]}</th>`).join('')}</tr></thead><tbody>${S.map((s,i)=>`<tr data-i="${i}" style="cursor:pointer"><td style="white-space:nowrap">${esc(s[0])}</td>${keys.map(k=>`<td class="c l${s[1][k]}">${s[1][k]||''}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ document.getElementById('segs').innerHTML=S.map((s,i)=>`<article class="card seg${i===sSel?' on':''}" id="seg${i}"><h3>${esc(s[0])}</h3><dl><dt>They buy</dt><dd>${esc(s[2])}</dd><dt>Formats</dt><dd>${esc(s[3])}</dd><dt>They care about</dt><dd>${esc(s[4])}</dd><dt>Pays in</dt><dd>${esc(s[5])}</dd><dt>How to win</dt><dd>${esc(s[6])}</dd></dl></article>`).join('');}
+document.getElementById('mg').addEventListener('click',e=>{const r=e.target.closest('tr[data-i]');if(!r)return;sSel=+r.dataset.i;drawMk();document.getElementById('seg'+sSel).scrollIntoView({behavior:'smooth',block:'nearest'})});
+
+/* ---------- phasing ---------- */
+const capOf=k=>{const m=Object.values(L[k].modes);return m[m.length-1].m.reduce((a,x)=>a+x[1],0)};
+const sh1=380000;
+const PHS=[
+ ['Phase 1 · months 0–9','var(--sau)',['sau','swe'],'Sauces + Sweets',[['Lease shell for all five zones, fit out phase 1 rooms','~SAR 0.25–0.35m'],['Shared cold rooms, blast freezer, packing hall','~SAR 0.35m'],['Working capital and launch','~SAR 0.2m']],'Equity, Kafalah-backed facility for equipment'],
+ ['Phase 2 · years 2–3','var(--bak)',['bak','pro'],'+ Bakery & dough, + Marinated proteins',[['Bakery fit-out and oven','see bars below'],['Raw zone, red changing, Dock B','~SAR 0.4m'],['Halal and meat approvals','included']],'SIDF loan up to 50%, phase 1 cash flow'],
+ ['Phase 3 · year 3+','var(--veg)',['veg'],'+ Frozen vegetables',[['3a: repack & blend line','~SAR 0.5m'],['3b: full IQF line','~SAR 2m+ equipment, plus refrigeration'],['Contract farming for produce','agreements']],'SIDF, partner or supplier credit']
+];
+document.getElementById('phs').innerHTML=PHS.map(p=>{const eq=p[2].reduce((a,k)=>a+capOf(k),0);return`<div class="card ph" style="--c:${p[1]}"><p class="note" style="margin:0">${p[0]}</p><h3>${p[3]}</h3><div class="amt">${sar(eq)}</div><p class="note" style="margin:0">line equipment (largest configuration)</p><ul>${p[4].map(x=>`<li>${esc(x[0])}: <b>${esc(x[1])}</b></li>`).join('')}</ul><p class="note"><b>Funding:</b> ${esc(p[5])}</p></div>`}).join('');
+const caps=keys.flatMap(k=>Object.entries(L[k].modes).map(([mk,m])=>[L[k].n+(Object.keys(L[k].modes).length>1?': '+m.n.split(' (')[0]:''),m.m.reduce((a,x)=>a+x[1],0),L[k].c]));
+const mx=Math.max(...caps.map(c=>c[1]));
+document.getElementById('cx').innerHTML=caps.map(c=>`<div class="row"><span>${esc(c[0])}</span><div class="bar"><i style="width:${c[1]/mx*100}%;background:${c[2]}"></i></div><span class="n" style="text-align:right;white-space:nowrap">${sar(c[1])}</span></div>`).join('');
+const F=[['Your equity','Phase 1 fit-out, launch, working capital','Ownership; no repayment','1'],['Kafalah-guaranteed bank loan','Equipment, working capital','Guarantee covers part of the bank’s risk','1–2'],['SIDF industrial loan','Equipment and fit-out of licensed factory','Up to 50% of project cost in major cities; long tenor with grace period','2–3'],['Equipment supplier credit / leasing','Ovens, packers, IQF tunnel','Down payment + 24–60 months','2–3'],['Strategic partner or investor','IQF line, retail launch','Equity for a minority stake','3']];
+document.getElementById('fund').innerHTML=F.map(f=>`<tr><td data-l="Source"><b>${esc(f[0])}</b></td><td data-l="Funds">${esc(f[1])}</td><td data-l="Terms">${esc(f[2])}</td><td data-l="Phase">${esc(f[3])}</td></tr>`).join('');
+
+/* ---------- compliance ---------- */
+const C=[
+ ['Company & site',[['Commercial registration (Ministry of Commerce)','Activity codes for food manufacturing and wholesale'],['MODON lease or site allocation','Unit sized for all five zones'],['Building permit & Civil Defence approval','Fire, refrigeration and gas safety'],['Environmental permit (NCEC)','Wastewater, grease traps, refrigerants']]],
+ ['Industrial & food licences',[['Industrial licence (Ministry of Industry)','Needed for SIDF eligibility'],['SFDA food factory licence','Per production line and site'],['SFDA product registration & labels','Arabic/English labels, allergens, nutrition'],['Halal certificate','Required before the protein line ships']]],
+ ['Food safety system',[['HACCP plan per line','CCPs, limits, monitoring, records'],['Prerequisite programmes','Pest control, cleaning, water testing, allergen control'],['Staff food-handler health certificates','Municipal health cards for all food staff'],['ISO 22000 or FSSC 22000','Target within ~18 months for hotels and chains']]],
+ ['Equipment & utilities',[['SABER conformity for imported machines','Before customs clearance'],['Refrigeration commissioning & temperature mapping','Blast freezer, cold rooms'],['Backup generator','Protects frozen stock in outages'],['Water treatment & testing','Potable standard at every tap']]],
+ ['People & tax',[['Nitaqat / Saudisation plan','Quota applies from day one'],['GOSI registration','All employees'],['ZATCA VAT & e-invoicing','Before first invoice'],['Product liability insurance','Recall cover recommended']]]
+];
+const ck=(()=>{try{return JSON.parse(localStorage.getItem('fp-cl'))||{}}catch(e){return{}}})();
+function drawCl(){let n=0,t=0;document.getElementById('cl').innerHTML=C.map((g,gi)=>`<div class="card"><h3>${esc(g[0])}</h3>${g[1].map((it,ii)=>{const id=`c${gi}-${ii}`;t++;if(ck[id])n++;return`<label class="ci"><input type="checkbox" id="${id}" ${ck[id]?'checked':''}><span>${esc(it[0])}<small>${esc(it[1])}</small></span></label>`}).join('')}</div>`).join('');document.getElementById('clN').textContent=`${n} of ${t} cleared`;document.getElementById('clB').style.width=(n/t*100)+'%';}
+document.getElementById('cl').addEventListener('change',e=>{if(e.target.type==='checkbox'){ck[e.target.id]=e.target.checked;try{localStorage.setItem('fp-cl',JSON.stringify(ck))}catch(x){}drawCl()}});
+
+/* ---------- market size ---------- */
+const FX=3.75;
+const SZ=[
+ ['sau','Sauces & dressings','Sauces & dressings line',[
+  ['IMARC','Sauces and seasonings',603.3,'2024','https://www.imarcgroup.com/saudi-arabia-sauces-seasonings-market'],
+  ['Ken Research','Sauces, dressings and condiments',950,'2024 base','https://www.kenresearch.com/saudi-arabia-sauces-dressings-condiments-market'],
+  ['Data Bridge','Sauces, dressings and condiments',1920,'2024','https://www.databridgemarketresearch.com/nucleus/saudi-arabia-sauces,-dressings-and-condiments-market'],
+  ['Statista','Sauces & condiments (consumer spend)',2130,'2025','https://statista.com/outlook/cmo/food/sauces-spices/saudi-arabia']]],
+ ['bak','Frozen bakery & dough','Bakery & dough line',[
+  ['Ken Research','Frozen bakery',405,'2024 base','https://www.kenresearch.com/saudi-arabia-frozen-bakery-market'],
+  ['Verified Market Research','Frozen and retail bakery',405.11,'2024','https://www.verifiedmarketresearch.com/product/saudi-arabia-frozen-and-retail-bakery-market/'],
+  ['Nexdigm','Frozen bakery products',1420,'2025','https://www.nexdigm.com/market-research/report-store/ksa-frozen-bakery-products-market/']]],
+ ['swe','Cakes, pastries & desserts','Sweets line',[
+  ['Ken Research','Frozen desserts (incl. ice cream)',1100,'2024 base','https://www.kenresearch.com/saudi-arabia-frozen-desserts-market'],
+  ['IMARC','Cakes and pastries',1360,'2025','https://www.imarcgroup.com/saudi-arabia-cakes-pastries-market']]],
+ ['pro','Processed meat','Marinated proteins line',[
+  ['Nexdigm','Processed meat',2450,'2025','https://www.nexdigm.com/market-research/report-store/ksa-processed-meat-market/'],
+  ['Renub Research','Processed meat',5380,'2025','https://www.researchandmarkets.com/report/saudi-arabia-processed-meat-market']]],
+ ['veg','Frozen vegetables','Frozen vegetables line',[
+  ['IMARC','Frozen fruits and vegetables',262.2,'2025','https://www.imarcgroup.com/report/en/saudi-arabia-frozen-fruits-vegetables-market'],
+  ['The Report Cubes','Frozen fruits and vegetables',348.34,'2025','https://thereportcubes.com/report-store/frozen-fruits-vegetables-market-saudi-arabia'],
+  ['Ken Research','Processed frozen vegetables',415,'2024 base','https://www.marketresearch.com/Ken-Research-v3771/Saudi-Arabia-Processed-Frozen-Vegetables-44084658'],
+  ['Renub Research','Frozen vegetables',416.9,'2024','https://www.marketresearch.com/Renub-Research-v3619/Saudi-Arabia-Frozen-Vegetables-Size-41691387']]]
+];
+const CH=[
+ ['all','Foodservice (restaurants, cafés, QSR)','Total demand you sell into',[
+  ['Mordor Intelligence','Foodservice market',30120,'2025','https://www.mordorintelligence.com/industry-reports/saudi-arabia-foodservice-market'],
+  ['IMARC','Foodservice market',31022.6,'2025','https://www.imarcgroup.com/saudi-arabia-foodservice-market']]],
+ ['all','Catering services','Hotels, institutions, Hajj/Umrah',[
+  ['Ken Research','Catering services',8202,'2025','https://www.kenresearch.com/industry-reports/saudi-arabia-catering-services-market.md']]],
+ ['all','Frozen food (all categories)','Overlaps bakery, meat, vegetables',[
+  ['IMARC','Frozen foods',2520,'2025','https://www.imarcgroup.com/saudi-arabia-frozen-foods-market'],
+  ['Ken Research','Frozen food',2714,'2025','https://www.kenresearch.com/industry-reports/saudi-arabia-frozen-food-market'],
+  ['Nexdigm','Frozen food',6420,'2025','https://www.nexdigm.com/market-research/report-store/ksa-frozen-food-market/']]],
+ ['all','Cloud kitchens','Delivery-only kitchens',[
+  ['P&S Intelligence','Cloud kitchen',222.5,'2025','https://www.psmarketresearch.com/market-analysis/saudi-arabia-cloud-kitchen-market-report'],
+  ['Grand View Research','Cloud kitchen',1044.1,'2025','https://www.grandviewresearch.com/horizon/outlook/cloud-kitchen-market/saudi-arabia']]]
+];
+const bn=x=>x>=1000?fmt(x/1000,1)+'bn':fmt(x,0)+'m';
+function drawRange(el,ax,data,log){
+ const vals=data.flatMap(d=>d[3].map(e=>e[2]*FX));const mx=Math.max(...vals)*1.05,mn=log?Math.min(...vals)/1.4:0;
+ const pos=v=>log?(Math.log(v)-Math.log(mn))/(Math.log(mx)-Math.log(mn))*100:v/mx*100;
+ const ticks=log?[500,1000,2000,5000,10000,25000,50000,100000].filter(t=>t>=mn&&t<=mx):[0,mx/4,mx/2,mx*3/4,mx];
+ document.getElementById(ax).innerHTML=`<span></span><div style="position:relative;height:1.4em">${ticks.map((t,i)=>`<span style="position:absolute;left:${pos(t||1e-9)}%;transform:translateX(${i===0&&!log?'0':(pos(t)>92?'-100%':'-50%')});white-space:nowrap">${t?'SAR '+bn(t):'0'}</span>`).join('')}</div><span></span>`;
+ document.getElementById(el).innerHTML=data.map(d=>{const v=d[3].map(e=>e[2]*FX);const lo=Math.min(...v),hi=Math.max(...v);const c=d[0]==='all'?'var(--ink)':L[d[0]].c;
+  return`<div class="nm">${esc(d[1])}<small>${esc(d[2])}</small></div><div class="tr" style="--c:${c}"><div class="band" style="left:${pos(lo)}%;width:${Math.max(pos(hi)-pos(lo),1)}%"></div>${d[3].map(e=>`<span class="pt" style="left:${pos(e[2]*FX)}%" title="${esc(e[0])}: SAR ${bn(e[2]*FX)} (${esc(e[3])}) · ${esc(e[1])}"></span>`).join('')}</div><div class="vv">${lo===hi?'SAR '+bn(lo):'SAR '+bn(lo)+'–'+bn(hi)}</div>`}).join('');
+}
+function drawSize(){
+ drawRange('sz1','szAx1',SZ,false);
+ drawRange('sz2','szAx2',CH,true);
+ document.getElementById('szSrc').innerHTML=[...SZ,...CH].flatMap(d=>d[3].map(e=>`<tr><td data-l="Segment">${esc(d[1])}</td><td data-l="Publisher">${esc(e[0])}</td><td data-l="Scope">${esc(e[1])}</td><td class="n" data-l="Value">USD ${bn(e[2])} · SAR ${bn(e[2]*FX)}</td><td data-l="Year">${esc(e[3])}</td><td data-l="Link"><a href="${esc(e[4])}" target="_blank" rel="noopener">Open</a></td></tr>`)).join('');
+}
+
+/* ---------- listed peers ---------- */
+const CP=[
+ ['Halwani Bros.','6001 · Main market','Tahini, halawa, processed meats and sweets; closest product overlap',903.87,258.38,42.61,'https://www.argaam.com/en/financial-reports/company-report/918/2025/1','Argaam, FY2025 results'],
+ ['SADAFCO','2270 · Main market','Dairy, ice cream, tomato paste; branded chilled and frozen manufacturing',2990,null,477.39,'https://www.zawya.com/en/press-release/companies-news/sadafco-declares-cash-dividend-as-revenue-growth-continues-in-2025-dda9dt9w','Company release; net profit = 9M (428.31) + Q4 (49.08)'],
+ ['Tanmiah Food','2281 · Main market','Poultry and value-added protein; marinated and processed chicken',2653.5,603.8,-18.8,'https://www.saudiexchange.sa/Resources/fsPdf/31433_2202_2026-02-12_18-10-29_en.pdf','Saudi Exchange filing, FY2025'],
+ ['Herfy Food Services','6002 · Main market','Restaurants plus own meat factory, bakery and Shaboura plants',1080,null,-77.47,'https://decypha.com/en/news/details/Herfy-Food-s-net-losses-shrink-33-5--in-2025--revenues-hit-SAR-1bn/21537584?L=EN','Mubasher, FY2025 results'],
+ ['Almarai','2280 · Main market','Bakery segment SAR 2,789m (55–56% value share); poultry SAR 3,927m',22060,null,2500,'https://annualreport.almarai.com/strategy-and-performance/bakery','Integrated Annual Report 2025'],
+ ['NADEC','6010 · Main market','Dairy and food manufacturing at scale',3520,null,393.35,'https://www.zawya.com/en/capital-markets/equities/nadecs-net-revenues-jump-to-sar-35bn-in-2025-lv3b59ez','Mubasher via Zawya, FY2025'],
+ ['AlBabtain Food','9549 · Nomu','Bakery, sweets and ice-cream inputs and outlets; a Nomu-sized food business',244.9,null,8.4,'https://www.argaam.com/en/financial-reports/company-report/14584/2025/1','Argaam, FY2025 results'],
+ ['Fesh Fash Snack Food','Nomu','Small snack manufacturer; shows the floor for a listed food maker',37.78,null,3.7,'https://www.argaam.com/en/financial-reports/company-report/13422/2025/1','Argaam, FY2025 results']
+];
+function drawComps(){
+ document.getElementById('cmpB').innerHTML=CP.map(c=>{const gm=c[4]!=null?c[4]/c[3]*100:null,nm=c[5]/c[3]*100;return`<tr><td data-l="Company"><b>${esc(c[0])}</b></td><td data-l="Ticker">${esc(c[1])}</td><td data-l="Comparable">${esc(c[2])}</td><td class="n" data-l="Revenue">${fmt(c[3],1)}</td><td class="n" data-l="Gross profit">${c[4]!=null?fmt(c[4],1):'not in summary'}</td><td class="n" data-l="GM">${gm!=null?fmt(gm,1)+'%':'–'}</td><td class="n ${c[5]<0?'neg':''}" data-l="Net profit">${fmt(c[5],1)}</td><td class="n ${c[5]<0?'neg':''}" data-l="Net margin">${fmt(nm,1)}%</td><td data-l="Source"><a href="${esc(c[6])}" target="_blank" rel="noopener" style="color:var(--acc)">${esc(c[7])}</a></td></tr>`}).join('');
+ const g=[['Halwani Bros. (FY2025)',258.38/903.87*100,'var(--ink)'],['Tanmiah Food (FY2025)',22.8,'var(--ink)'],['SADAFCO (H1 2026)',463.29/1493.56*100,'var(--ink)'],...keys.map(k=>[L[k].n+' (plan)',(1-L[k].vc/L[k].price)*100,L[k].c])];
+ document.getElementById('gm').innerHTML=g.map(x=>`<div class="gmrow"><span>${esc(x[0])}</span><div class="bar"><i style="width:${x[1]/60*100}%;background:${x[2]}"></i></div><span class="n" style="text-align:right">${fmt(x[1],1)}%</span></div>`).join('');
+ document.getElementById('cmpN').innerHTML=[
+  'Almarai’s bakery arm earned SAR 2,789m in 2025, 13% of group revenue, and the group is planning an entry into frozen bakery: expect a strong competitor in dough and buns.',
+  'Halwani Bros. revenue fell 6.7% in 2025 to SAR 903.9m and gross profit 10.6% to SAR 258.4m: tahini and halawa are mature categories where price competition is real.',
+  'Tanmiah’s gross margin dropped from 25.5% to 22.8% in 2025 on input costs and pricing pressure: protein margins are thin and volatile, which supports putting that line in phase 2.',
+  'Herfy runs its own meat, bakery and Shaboura factories alongside its restaurants and still lost SAR 77.5m in 2025: vertical integration alone does not guarantee profit.',
+  'AlBabtain Food lists on Nomu with about SAR 245m revenue: a realistic scale marker if this plant ever targets a parallel-market listing.'
+ ].map(t=>`<li>${esc(t)}</li>`).join('');
+}
+
+/* ---------- business model ---------- */
+const TI=[
+ ['A · Anchor groups','var(--sau)','10–30 outlets','SAR 40–150k','3','Casual-dining and grill groups with a central purchasing team','Head of purchasing + executive chef','Custom sauces, desserts, later marinated proteins','2–4 months'],
+ ['B · Growing groups','var(--bak)','3–9 outlets','SAR 10–40k','8','Founder-run concepts expanding branches','Founder or operations manager','House sauces, dough, desserts','4–8 weeks'],
+ ['C · Cafés & cloud kitchens','var(--swe)','1–5 sites or virtual brands','SAR 3–10k','20','Speciality cafés, dessert shops, delivery-only brands','Owner','Standard range, desserts, dough balls','1–3 weeks'],
+ ['D · Hotels & caterers','var(--veg)','Volume, seasonal','SAR 20–200k in season','3','Hotels, event caterers, Hajj/Umrah kitchens','Procurement + F&B director','Buffet sauces, bakery, frozen vegetables','Tender cycles, 3–6 months']
+];
+document.getElementById('tiers').innerHTML=TI.map(t=>`<div class="card tier" style="--c:${t[1]}"><h4>${esc(t[0])}</h4><div class="big2">${esc(t[3])}</div><p class="note" style="margin:0">monthly spend per account</p><dl><dt>Size</dt><dd>${esc(t[2])}</dd><dt>Who</dt><dd>${esc(t[5])}</dd><dt>Decision maker</dt><dd>${esc(t[6])}</dd><dt>Lead products</dt><dd>${esc(t[7])}</dd><dt>Sales cycle</dt><dd>${esc(t[8])}</dd><dt>Year-1 target</dt><dd><b>${esc(t[4])} accounts</b></dd></dl></div>`).join('');
+const FS=[
+ ['Build target list',150,'Map restaurant groups, cafés and cloud kitchens in Riyadh by outlet count and cuisine, from delivery apps, malls, Balady licences and your own network.','Sales lead + analyst','Week 1–2, refreshed monthly'],
+ ['Qualify',90,'Check fit: 3+ outlets or high delivery volume, cuisines that use your lines, prep done in-house today.','Sales lead','15 min per account'],
+ ['First contact',60,'Warm introduction or direct call to the chef or owner. Offer a free tasting of 3 products.','Sales lead','1–2 weeks'],
+ ['Tasting meeting',35,'Bring a tasting kit; ask what they make in-house, volumes per week, current cost and pain points.','Sales lead + development chef','1 visit'],
+ ['Recipe brief & NDA',20,'Sign NDA; collect their recipe or reference sample; agree target cost per portion.','Development chef','1 week'],
+ ['Sample matching',14,'Produce 2–3 rounds of samples until the chef signs off the match.','Development chef + QA','2–4 weeks'],
+ ['Kitchen trial',10,'Supply 2–3 branches for 4 weeks; measure prep time saved, waste, consistency.','Account manager','4 weeks'],
+ ['Commercial terms',8,'Price list, volume tier, payment terms, delivery days, forecast.','Sales lead','1–2 weeks'],
+ ['Signed & onboarded',6,'Standing order set up; staff trained on use; first monthly review booked.','Account manager','Ongoing; upsell a second line by month 3']
+];
+let fnSel=3;const fnN=FS.map(f=>f[1]);
+function drawFn(){
+ const mx=fnN[0]||1;
+ document.getElementById('fnl').innerHTML=FS.map((f,i)=>{const prev=i?fnN[i-1]:null;const cr=prev?Math.round(fnN[i]/prev*100):null;return`<div class="fs"><span class="no">${i+1}</span><button type="button" class="fb" data-i="${i}" aria-pressed="${i===fnSel}"><i style="width:${Math.min(100,fnN[i]/mx*100)}%"></i><span><b>${esc(f[0])}</b><br><small>${cr!=null?cr+'% of previous stage':'starting list'}</small></span></button><input type="number" min="0" aria-label="${esc(f[0])} count" data-i="${i}" value="${fnN[i]}"></div>`}).join('');
+ const f=FS[fnSel],won=fnN[fnN.length-1];
+ document.getElementById('fnd').innerHTML=`<p class="note" style="margin:0">Stage ${fnSel+1} of ${FS.length}</p><h3 style="margin:2px 0 6px">${esc(f[0])}</h3><p>${esc(f[2])}</p><table><tbody><tr><td>Owner</td><td style="text-align:right">${esc(f[3])}</td></tr><tr><td>Time</td><td style="text-align:right">${esc(f[4])}</td></tr></tbody></table><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><p class="note" style="margin:0">Pipeline result</p><p style="margin:4px 0 0"><b class="d" style="font-size:1.6rem">${won} accounts</b><br>Overall conversion ${fnN[0]?fmt(won/fnN[0]*100,1):0}% · at an average SAR 20k a month, about <b>${sar(won*20000*12)}</b> a year once all are live.</p>`;
+}
+document.getElementById('fnl').addEventListener('click',e=>{const b=e.target.closest('.fb');if(b){fnSel=+b.dataset.i;drawFn()}});
+document.getElementById('fnl').addEventListener('change',e=>{if(e.target.matches('input')){fnN[+e.target.dataset.i]=Math.max(0,+e.target.value||0);drawFn()}});
+document.getElementById('wk').innerHTML=[['Sunday','Build and qualify list; plan visits','15 new accounts qualified'],['Monday','Calls and warm introductions','10 conversations'],['Tuesday','Tasting meetings','3 tastings'],['Wednesday','Sample production and chef sign-offs','2 recipe matches in progress'],['Thursday','Trial follow-ups and account reviews','All live trials checked'],['Monthly','Trade show, chef demo day or supplier event','1 event, 20 new contacts']].map(r=>`<tr><td data-l="Day"><b>${r[0]}</b></td><td data-l="Activity">${r[1]}</td><td data-l="Target">${r[2]}</td></tr>`).join('');
+const PDF={sau:[1.4,30,12,30],bak:[1.2,250,10,30],swe:[4,110,30,28],pro:[2,150,15,15],veg:[0.8,150,20,18]};
+const q=id=>document.getElementById(id);
+q('qL').innerHTML=keys.map(k=>`<option value="${k}">${L[k].n}</option>`).join('');
+function setQ(){const k=q('qL').value,d=L[k];q('qI').value=+(d.vc*0.8).toFixed(1);q('qP').value=+(d.vc*0.2).toFixed(1);q('qLb').value=PDF[k][0];q('qM').value=PDF[k][3];q('qK').value=PDF[k][2];}
+function calcQ(){
+ const k=q('qL').value,d=L[k],por=PDF[k][1];
+ const I=+q('qI').value||0,P=+q('qP').value||0,Lb=+q('qLb').value||0,O=(+q('qO').value||0)/100,D=+q('qD').value||0,M=Math.min(.9,(+q('qM').value||0)/100);
+ const base=I+P+Lb,oh=base*O,cost=base+oh+D,price=cost/(1-M),mg=price-cost;
+ const inI=I*1.15*1.08,inL=(+q('qK').value||0)/60*(+q('qW').value||0),inhouse=inI+inL;
+ const save=inhouse-price,pp=x=>fmt(x*por/1000,2);
+ const parts=[['Ingredients',I],['Packaging',P],['Plant labour',Lb],['Energy & overhead',oh],['Delivery',D],['Your margin',mg]];
+ let acc=0;
+ q('pcOut').innerHTML=`<div class="big" style="--c:${d.c}"><div><span>List price</span><br><b>SAR ${fmt(price,2)}/kg</b></div><div><span>Per ${por} g portion</span><br><b>SAR ${pp(price)}</b></div><div><span>Customer ${save>=0?'saves':'pays more'}</span><br><b>SAR ${pp(Math.abs(save))}</b></div></div>
+ <div class="card" style="margin-bottom:12px"><h3 style="margin:0 0 8px">How the price is built, SAR per kg</h3><div class="wf">${parts.map(p=>{const l=acc/price*100,w=p[1]/price*100;acc+=p[1];return`<div class="row"><span>${p[0]}</span><div class="bar"><i style="left:${l}%;width:${Math.max(w,.5)}%;background:${p[0]==='Your margin'?'var(--ok)':d.c};opacity:${p[0]==='Your margin'?1:.55+.08*parts.indexOf(p)}"></i></div><span class="n" style="text-align:right">${fmt(p[1],2)}</span></div>`}).join('')}<div class="row"><span><b>Price</b></span><div class="bar"><i style="left:0;width:100%;background:var(--ink)"></i></div><span class="n" style="text-align:right"><b>${fmt(price,2)}</b></span></div></div></div>
+ <div class="card"><h3 style="margin:0 0 8px">Against the customer making it in-house</h3><table><tbody><tr><td>Their ingredients (smaller buying power +15%, waste +8%)</td><td class="n">SAR ${fmt(inI,2)}/kg</td></tr><tr><td>Their kitchen labour</td><td class="n">SAR ${fmt(inL,2)}/kg</td></tr><tr><td><b>Their in-house cost</b></td><td class="n"><b>SAR ${fmt(inhouse,2)}/kg</b></td></tr><tr><td><b>Your price</b></td><td class="n"><b>SAR ${fmt(price,2)}/kg</b></td></tr><tr><td>${save>=0?'Saving':'Premium'} per kg, per portion</td><td class="n ${save<0?'neg':''}">SAR ${fmt(Math.abs(save),2)} · ${pp(Math.abs(save))}</td></tr></tbody></table><p class="note">${save>=0?'Pitch on cost: show this table in the tasting meeting.':'Your price is above their in-house cost: pitch on consistency, food safety and freed-up kitchen space, or lower the margin.'} Excludes the kitchen space and equipment the customer no longer needs.</p></div>`;
+}
+q('qL').addEventListener('change',()=>{setQ();calcQ()});
+q('pcf').addEventListener('input',calcQ);
+setQ();calcQ();
+document.getElementById('pr').innerHTML=[
+ ['List price','Per kg by product; reviewed every 6 months','One clear reference for every quote'],
+ ['Volume tiers','Under 200 kg/month: list · 200–1,000: −5% · 1,000–3,000: −8% · over 3,000: contract price (−10–12%)','Rewards consolidation of orders across lines'],
+ ['Custom recipe fee','SAR 3–5k per product, credited against the first 3 months of orders','Filters out casual requests; pays for development time'],
+ ['Minimum order','50 kg per SKU per delivery; 2 delivery days a week per area','Keeps batch sizes and routes efficient'],
+ ['Payment terms','30 days for tiers A–B; 2% discount for payment within 10 days; prepay or 15 days for new tier C','Protects cash; restaurants often stretch to 60–90 days'],
+ ['Input-cost clause','Price adjusts if oil, flour, meat or dairy move more than 10% in a quarter','Protects margin against commodity swings'],
+ ['Trial pricing','Kitchen trial supplied at cost for 4 weeks','Lowers the barrier to switching']
+].map(r=>`<tr><td data-l="Rule"><b>${r[0]}</b></td><td data-l="Terms">${r[1]}</td><td data-l="Why">${r[2]}</td></tr>`).join('');
+drawFn();
+
+/* ---------- overview ---------- */
+function calcO(){const n=+pl('oN').value||0,sp=+pl('oS').value||0,m=(+pl('oM').value||0)/100,c=(+pl('oC').value||0)/100;
+ const internal=n*sp*m*12,save=internal*c;
+ const cap=['sau','swe'].reduce((a,k)=>{const md=Object.values(L[k].modes)[0];return a+md.kgph*8*2*.65*290*L[k].price},0);
+ const sh=cap?internal/cap*100:0;
+ pl('oOut').innerHTML=[['Internal sales a year',sar(internal)],['Saving for the restaurants a year',sar(save)],['Phase 1 plant capacity, revenue',sar(cap)],['Capacity used by own outlets',fmt(sh,0)+'%'],['Left for outside customers',fmt(Math.max(0,100-sh),0)+'%']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');}
+['oN','oS','oM','oC'].forEach(id=>pl(id).addEventListener('input',calcO));calcO();
+
+drawMap();drawCat();drawSize();drawComps();drawMk();drawCl();route();
+}
+</script>
+</body></html>
